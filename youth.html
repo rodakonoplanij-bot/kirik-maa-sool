@@ -12,7 +12,43 @@
             padding: 0; 
         }
         body { 
+            <script>
+/* РОЖДЕСТВО И ТЕЛЕФОНЫ */
+document.head.insertAdjacentHTML('beforeend', `<style>
+header{overflow:hidden;background:linear-gradient(rgba(15,32,108,.25),rgba(9,18,54,.6)),url('logo.jpg') center/cover no-repeat #0a1954}
+header h1::before{content:"✦";display:block;font-size:.5em;color:#f6c65b}
+.container{border-top:3px solid #c9a04e}
+.garland{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #2f6b4f;pointer-events:none}
+.garland i{width:7px;height:11px;border-radius:50%;background:currentColor;color:#f6c65b;box-shadow:0 0 9px 2px;animation:tw 3s infinite}
+.garland i:nth-child(3n){color:#e0575b;animation-delay:1s}
+.garland i:nth-child(3n+1){color:#7fc8a0;animation-delay:2s}
+@keyframes tw{50%{opacity:.4}}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.75;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,520px)}}
+@media(max-width:560px){
+header{padding:150px 16px 80px}
+header h1{font-size:2.2em}
+.menu-btn{top:20px;left:16px}
+.lang-switcher{top:84px;left:0;right:0;justify-content:center}
+.lang-btn{min-width:56px;min-height:40px}
+.container{margin:-35px 10px 30px;padding:24px 14px}
+}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.garland i{animation:none}}
+</style>`);
+(() => {
+  const head = document.querySelector('header');
+  head.insertAdjacentHTML('beforeend', '<div class="garland">' + '<i></i>'.repeat(18) + '</div>');
+  for (let i = 0; i < 30; i++) {
+    const f = document.createElement('span');
+    f.className = 'flake';
+    f.textContent = '❄\uFE0E';
+    f.style.cssText = `left:${Math.random()*100}%;font-size:${9+Math.random()*9}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*15}s`;
+    head.appendChild(f);
+  }
+})();
+</script>
             font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; 
+    
             background: #f4f6f9; 
             color: #2c3e50; 
             line-height: 1.6; 
