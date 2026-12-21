@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1954">
 <title>Соль Земли</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -44,6 +45,27 @@ header h1::before{content:"✦";display:block;font-size:.5em;color:#f6c65b}
 @keyframes fall{to{transform:translate(30px,520px)}}
 @media(max-width:560px){.lang-switcher{top:90px;right:0;left:0;justify-content:center}header{padding-top:160px}}
 @media(prefers-reduced-motion:reduce){.flake{display:none}.garland i{animation:none}}
+/* ТЕЛЕФОНЫ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.lang-btn,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+summary{gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary>span:last-child{transform:rotate(180deg)}
+@media(max-width:560px){
+header{padding:calc(150px + env(safe-area-inset-top)) 16px 80px}
+header h1{font-size:2.3em;letter-spacing:.5px}
+header p{font-size:1.05em}
+.menu-btn{top:calc(20px + env(safe-area-inset-top));left:16px}
+.lang-switcher{top:calc(84px + env(safe-area-inset-top));gap:8px}
+.lang-btn{min-width:56px;min-height:40px}
+.garland{top:env(safe-area-inset-top)}
+.container{margin:-35px 10px 30px;padding:24px 14px}
+h2{font-size:1.45em}
+summary{padding:16px 14px;font-size:1em}
+.details-content{padding:0 14px 16px}
+.back-to-top.show{right:16px}
+.back-to-top{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -56,38 +78,40 @@ header h1::before{content:"✦";display:block;font-size:.5em;color:#f6c65b}
 </div>
 <div id="mySidenav" class="side-menu">
   <span class="closebtn" onclick="closeNav()">×</span>
-  <a href="index.html" id="menu-home"></a>
-  <a href="youth.html" id="menu-youth"></a>
-  <a href="alpha.html" id="menu-alpha"></a>
-  <a href="conference.html" id="menu-conf"></a>
+  <a href="index.html" id="menu-home">🏠 Главная</a>
+  <a href="youth.html" id="menu-youth">🙌 Молодёжка</a>
+  <a href="alpha.html" id="menu-alpha">📖 Альфа-курс</a>
+  <a href="conference.html" id="menu-conf">📸 Конференции</a>
 </div>
 <header>
   <div class="garland" id="garland"></div>
   <button class="menu-btn" onclick="openNav()">☰</button>
-  <h1 id="header-title"></h1>
-  <p id="header-subtitle"></p>
+  <h1 id="header-title">Соль Земли</h1>
+  <p id="header-subtitle">Добро пожаловать в нашу семью</p>
 </header>
 <div class="container">
-  <div class="welcome-box" id="welcomeMessage"></div>
-  <h2 id="section-title"></h2>
-  <div id="schedule"></div>
-  <div class="address-box" id="address-text"></div>
+  <div class="welcome-box" id="welcomeMessage">Добро пожаловать!</div>
+  <h2 id="section-title">Расписание служений</h2>
+  <div id="schedule">
+    <details><summary><span id="sum-alpha">Вторник: Альфа-курс (19:00)</span><span>▼</span></summary><div class="details-content" id="txt-alpha">Временно отсутствует.</div></details>
+    <details><summary><span id="sum-men">Среда: Мужская молитва (07:00)</span><span>▼</span></summary><div class="details-content" id="txt-men">Время для совместной молитвы, укрепления веры и поддержки мужчин церкви.</div></details>
+    <details><summary><span id="sum-refugees">Четверг: Служение для беженцев от войны (18:00)</span><span>▼</span></summary><div class="details-content" id="txt-refugees">Духовная, душевная и практическая поддержка нуждающимся людям в трудное время.</div></details>
+    <details><summary><span id="sum-youth">Четверг: Подростково-молодёжное служение (18:00)</span><span>▼</span></summary><div class="details-content" id="txt-youth">Общение, живая музыка, игры и разбор Слова Божьего для молодёжи и подростков.</div></details>
+    <details><summary><span id="sum-prayer">Пятница: Молитвенное служение (19:00)</span><span>▼</span></summary><div class="details-content" id="txt-prayer">Собираемся вместе для глубокой совместной молитвы за церковь, нужды людей и наши семьи.</div></details>
+    <details><summary><span id="sum-sunday">Воскресенье: Богослужение (12:00)</span><span>▼</span></summary><div class="details-content" id="txt-sunday">Главное богослужение недели. Ждем вас для совместной молитвы, прославления и разбора Слова Божьего.</div></details>
+  </div>
+  <div class="address-box" id="address-text">📍 Наш адрес: Estonia, Tallinn, Peterburi tee 44/2</div>
 </div>
 <button class="back-to-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
-<footer id="footer-text"></footer>
+<footer id="footer-text">© 2026 Церковь «Соль Земли»</footer>
 
 <script>
 const $ = id => document.getElementById(id);
-function openNav(){ $("mySidenav").style.width="290px"; }
+function openNav(){ $("mySidenav").style.width="min(290px,85vw)"; }
 function closeNav(){ $("mySidenav").style.width="0"; }
-document.addEventListener('click', e => {
+document.addEventListener('pointerdown', e => {
   if (!$("mySidenav").contains(e.target) && !e.target.closest('.menu-btn')) closeNav();
 });
-
-// РАСПИСАНИЕ: порядок на странице
-const services = ['alpha','men','refugees','youth','prayer','sunday'];
-$('schedule').innerHTML = services.map(s =>
-  <details><summary><span id="sum-${s}"></span><span>▼</span></summary><div class="details-content" id="txt-${s}"></div></details>).join('');
 
 // ТЕКСТЫ НА ЧЕТЫРЁХ ЯЗЫКАХ
 const langData = {
@@ -164,10 +188,204 @@ for (let i=0;i<30;i++){
   const f=document.createElement('span'), s=9+Math.random()*9;
   f.className='flake';
   f.textContent='❄\uFE0E';
-  f.style.cssText=left:${Math.random()*100}%;font-size:${s}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*15}s;
+  f.style.cssText=`left:${Math.random()*100}%;font-size:${s}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*15}s`;
+  document.querySelector('header').appendChild(f);
+}
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a1954">
+<title>Соль Земли</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;background:#f4f6f9;color:#2c3e50;line-height:1.6;overflow-x:hidden}
+.progress-bar{position:fixed;top:0;left:0;width:0;height:4px;background:linear-gradient(to right,#00cec9,#4a69bd);z-index:3000;transition:width .1s ease-out}
+header{background:linear-gradient(rgba(15,32,108,.25),rgba(9,18,54,.6)),url('logo.jpg') center/cover no-repeat #0a1954;color:#fff;padding:130px 20px 100px;text-align:center;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+header h1{font-size:3.2em;font-weight:800;letter-spacing:1.5px;text-shadow:0 4px 15px rgba(0,0,0,.6);margin-bottom:8px}
+header p{font-size:1.3em;opacity:.95;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.lang-switcher{position:absolute;top:30px;right:25px;display:flex;gap:6px;z-index:1002}
+.lang-btn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.85em;transition:.2s;backdrop-filter:blur(5px)}
+.lang-btn:hover{background:rgba(255,255,255,.4)}
+.lang-btn.active{background:#fff;color:#1e3799;border-color:#fff}
+.menu-btn{position:absolute;top:25px;left:25px;font-size:26px;cursor:pointer;background:#fff;color:#1e3799;border:none;width:50px;height:50px;border-radius:16px;z-index:1001;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:.3s}
+.menu-btn:hover{transform:translateY(-3px) rotate(90deg);background:#edf2f7}
+.side-menu{height:100%;width:0;position:fixed;z-index:2500;top:0;left:0;background:linear-gradient(180deg,#1e3799,#0a1954);overflow-x:hidden;transition:.5s cubic-bezier(.77,0,.175,1);padding-top:80px;box-shadow:5px 0 25px rgba(0,0,0,.4)}
+.side-menu a{padding:18px 30px;text-decoration:none;font-size:21px;color:#f5f6fa;display:block;transition:.3s;border-left:5px solid transparent;white-space:nowrap}
+.side-menu a:hover{background:rgba(255,255,255,.08);border-left-color:#00cec9;padding-left:40px}
+.side-menu .closebtn{position:absolute;top:20px;right:25px;font-size:40px;cursor:pointer;color:#fff}
+.container{max-width:750px;margin:-40px auto 40px;padding:40px 30px;background:rgba(255,255,255,.98);border-radius:28px;position:relative;z-index:10;box-shadow:0 20px 50px rgba(0,0,0,.12);border-top:3px solid #c9a04e}
+h2{color:#1e3799;font-size:1.9em;margin-bottom:25px;font-weight:800;text-align:center}
+.welcome-box,.address-box{background:linear-gradient(135deg,#edf2f7,#e2e8f0);padding:20px;border-radius:18px;text-align:center;font-weight:700;color:#1e3799;border:1px solid #cbd5e0}
+.welcome-box{font-size:1.2em;margin-bottom:30px}
+.address-box{margin-top:30px;font-size:1.1em}
+details{background:#fff;border:1px solid #e1e8ed;border-left:6px solid #4a69bd;margin-bottom:15px;border-radius:16px;transition:.3s}
+details[open]{border-left-color:#b83b3f;box-shadow:0 10px 25px rgba(30,55,153,.1)}
+summary{padding:20px;font-weight:700;font-size:1.15em;cursor:pointer;color:#1e3799;display:flex;align-items:center;justify-content:space-between}
+.details-content{padding:0 20px 20px;color:#57606f;font-size:1.05em}
+.back-to-top{position:fixed;bottom:30px;right:-60px;width:50px;height:50px;background:#1e3799;color:#fff;border:none;border-radius:50%;font-size:20px;cursor:pointer;z-index:2000;transition:.4s}
+.back-to-top.show{right:30px}
+footer{text-align:center;padding:40px;color:#a4b0be;font-size:.9em}
+/* РОЖДЕСТВО (после праздника этот блок можно удалить) */
+header h1::before{content:"✦";display:block;font-size:.5em;color:#f6c65b}
+.garland{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #2f6b4f;pointer-events:none}
+.garland i{width:7px;height:11px;border-radius:50%;background:currentColor;color:#f6c65b;box-shadow:0 0 9px 2px;animation:tw 3s infinite}
+.garland i:nth-child(3n){color:#e0575b;animation-delay:1s}
+.garland i:nth-child(3n+1){color:#7fc8a0;animation-delay:2s}
+@keyframes tw{50%{opacity:.4}}
+.flake{position:absolute;top:-10px;color:#fff;opacity:.75;line-height:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,520px)}}
+@media(max-width:560px){.lang-switcher{top:90px;right:0;left:0;justify-content:center}header{padding-top:160px}}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.garland i{animation:none}}
+/* ТЕЛЕФОНЫ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.lang-btn,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+summary{gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary>span:last-child{transform:rotate(180deg)}
+@media(max-width:560px){
+header{padding:calc(150px + env(safe-area-inset-top)) 16px 80px}
+header h1{font-size:2.3em;letter-spacing:.5px}
+header p{font-size:1.05em}
+.menu-btn{top:calc(20px + env(safe-area-inset-top));left:16px}
+.lang-switcher{top:calc(84px + env(safe-area-inset-top));gap:8px}
+.lang-btn{min-width:56px;min-height:40px}
+.garland{top:env(safe-area-inset-top)}
+.container{margin:-35px 10px 30px;padding:24px 14px}
+h2{font-size:1.45em}
+summary{padding:16px 14px;font-size:1em}
+.details-content{padding:0 14px 16px}
+.back-to-top.show{right:16px}
+.back-to-top{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="myBar"></div>
+<div class="lang-switcher">
+  <button class="lang-btn" data-lang="ru">RU</button>
+  <button class="lang-btn" data-lang="et">ET</button>
+  <button class="lang-btn" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="ukr">UKR</button>
+</div>
+<div id="mySidenav" class="side-menu">
+  <span class="closebtn" onclick="closeNav()">×</span>
+  <a href="index.html" id="menu-home">🏠 Главная</a>
+  <a href="youth.html" id="menu-youth">🙌 Молодёжка</a>
+  <a href="alpha.html" id="menu-alpha">📖 Альфа-курс</a>
+  <a href="conference.html" id="menu-conf">📸 Конференции</a>
+</div>
+<header>
+  <div class="garland" id="garland"></div>
+  <button class="menu-btn" onclick="openNav()">☰</button>
+  <h1 id="header-title">Соль Земли</h1>
+  <p id="header-subtitle">Добро пожаловать в нашу семью</p>
+</header>
+<div class="container">
+  <div class="welcome-box" id="welcomeMessage">Добро пожаловать!</div>
+  <h2 id="section-title">Расписание служений</h2>
+  <div id="schedule">
+    <details><summary><span id="sum-alpha">Вторник: Альфа-курс (19:00)</span><span>▼</span></summary><div class="details-content" id="txt-alpha">Временно отсутствует.</div></details>
+    <details><summary><span id="sum-men">Среда: Мужская молитва (07:00)</span><span>▼</span></summary><div class="details-content" id="txt-men">Время для совместной молитвы, укрепления веры и поддержки мужчин церкви.</div></details>
+    <details><summary><span id="sum-refugees">Четверг: Служение для беженцев от войны (18:00)</span><span>▼</span></summary><div class="details-content" id="txt-refugees">Духовная, душевная и практическая поддержка нуждающимся людям в трудное время.</div></details>
+    <details><summary><span id="sum-youth">Четверг: Подростково-молодёжное служение (18:00)</span><span>▼</span></summary><div class="details-content" id="txt-youth">Общение, живая музыка, игры и разбор Слова Божьего для молодёжи и подростков.</div></details>
+    <details><summary><span id="sum-prayer">Пятница: Молитвенное служение (19:00)</span><span>▼</span></summary><div class="details-content" id="txt-prayer">Собираемся вместе для глубокой совместной молитвы за церковь, нужды людей и наши семьи.</div></details>
+    <details><summary><span id="sum-sunday">Воскресенье: Богослужение (12:00)</span><span>▼</span></summary><div class="details-content" id="txt-sunday">Главное богослужение недели. Ждем вас для совместной молитвы, прославления и разбора Слова Божьего.</div></details>
+  </div>
+  <div class="address-box" id="address-text">📍 Наш адрес: Estonia, Tallinn, Peterburi tee 44/2</div>
+</div>
+<button class="back-to-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+<footer id="footer-text">© 2026 Церковь «Соль Земли»</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+function openNav(){ $("mySidenav").style.width="min(290px,85vw)"; }
+function closeNav(){ $("mySidenav").style.width="0"; }
+document.addEventListener('pointerdown', e => {
+  if (!$("mySidenav").contains(e.target) && !e.target.closest('.menu-btn')) closeNav();
+});
+
+// ТЕКСТЫ НА ЧЕТЫРЁХ ЯЗЫКАХ
+const langData = {
+ru: {
+ 'header-title':"Соль Земли", 'header-subtitle':"Добро пожаловать в нашу семью", 'section-title':"Расписание служений",
+ 'menu-home':"🏠 Главная", 'menu-youth':"🙌 Молодёжка", 'menu-alpha':"📖 Альфа-курс", 'menu-conf':"📸 Конференции",
+ 'sum-alpha':"Вторник: Альфа-курс (19:00)", 'txt-alpha':"Временно отсутствует.",
+ 'sum-men':"Среда: Мужская молитва (07:00)", 'txt-men':"Время для совместной молитвы, укрепления веры и поддержки мужчин церкви.",
+ 'sum-refugees':"Четверг: Служение для беженцев от войны (18:00)", 'txt-refugees':"Духовная, душевная и практическая поддержка нуждающимся людям в трудное время.",
+ 'sum-youth':"Четверг: Подростково-молодёжное служение (18:00)", 'txt-youth':"Общение, живая музыка, игры и разбор Слова Божьего для молодёжи и подростков.",
+ 'sum-prayer':"Пятница: Молитвенное служение (19:00)", 'txt-prayer':"Собираемся вместе для глубокой совместной молитвы за церковь, нужды людей и наши семьи.",
+ 'sum-sunday':"Воскресенье: Богослужение (12:00)", 'txt-sunday':"Главное богослужение недели. Ждем вас для совместной молитвы, прославления и разбора Слова Божьего.",
+ 'address-text':"📍 Наш адрес: Estonia, Tallinn, Peterburi tee 44/2", 'footer-text':"© 2026 Церковь «Соль Земли»",
+ greet:["🌅 Доброе утро! Рады видеть вас!","☀️ Добрый день! Благословенного времени!","✨ Добрый вечер! Рады, что вы с нами!","🌙 Благословенной ночи!"]
+},
+et: {
+ 'header-title':"Maa Sool", 'header-subtitle':"Tere tulemast meie kogudusse", 'section-title':"Teenistuste ajakava",
+ 'menu-home':"🏠 Pealeht", 'menu-youth':"🙌 Noorteõhtu", 'menu-alpha':"📖 Alfa kursus", 'menu-conf':"📸 Konverentsid",
+ 'sum-alpha':"Teisipäev: Alfa kursus (19:00)", 'txt-alpha':"Ajutiselt puudub.",
+ 'sum-men':"Kolmapäev: Meeste palve (07:00)", 'txt-men':"Ühise palve, usu tugevdamise ja koguduse meeste toetamise aeg.",
+ 'sum-refugees':"Neljapäev: Teenistus sõjapõgenikele (18:00)", 'txt-refugees':"Vaimne, hingeline ja praktiline toetus abivajajatele raskel ajal.",
+ 'sum-youth':"Neljapäev: Teismeliste ja noorte teenistus (18:00)", 'txt-youth':"Suhtlemine, elav muusika, mängud ja Jumala Sõna arutamine noortele.",
+ 'sum-prayer':"Reede: Palveteenistus (19:00)", 'txt-prayer':"Koguneme sügavaks ühiseks palveks koguduse, inimeste vajaduste ja perede eest.",
+ 'sum-sunday':"Pühapäev: Jumalateenistus (12:00)", 'txt-sunday':"Nädala peajumalateenistus. Ootame teid ühiseks palveks, ülistuseks ja Jumala Sõna kuulamiseks.",
+ 'address-text':"📍 Meie aadress: Estonia, Tallinn, Peterburi tee 44/2", 'footer-text':"© 2026 Kogudus «Maa Sool»",
+ greet:["🌅 Tere hommikust! Rõõm teid näha!","☀️ Tere päevast! Õnnistatud aega!","✨ Tere õhtust! Rõõm, et olete meiega!","🌙 Õnnistatud ööd!"]
+},
+en: {
+ 'header-title':"Salt of the Earth", 'header-subtitle':"Welcome to our family", 'section-title':"Service Schedule",
+ 'menu-home':"🏠 Home", 'menu-youth':"🙌 Youth Ministry", 'menu-alpha':"📖 Alpha Course", 'menu-conf':"📸 Conferences",
+ 'sum-alpha':"Tuesday: Alpha Course (19:00)", 'txt-alpha':"Temporarily unavailable.",
+ 'sum-men':"Wednesday: Men's Prayer (07:00)", 'txt-men':"Time for joint prayer, strengthening faith, and supporting the men of the church.",
+ 'sum-refugees':"Thursday: Ministry for War Refugees (18:00)", 'txt-refugees':"Spiritual, emotional, and practical support for those in need during difficult times.",
+ 'sum-youth':"Thursday: Youth & Teen Ministry (18:00)", 'txt-youth':"Fellowship, live music, games, and discussion of the Word of God for youth and teenagers.",
+ 'sum-prayer':"Friday: Prayer Service (19:00)", 'txt-prayer':"Gathering together for deep corporate prayer for the church, people's needs, and our families.",
+ 'sum-sunday':"Sunday: Church Service (12:00)", 'txt-sunday':"The main service of the week. We await you for joint prayer, worship, and study of the Word of God.",
+ 'address-text':"📍 Our address: Estonia, Tallinn, Peterburi tee 44/2", 'footer-text':"© 2026 Church 'Salt of the Earth'",
+ greet:["🌅 Good morning! Wonderful to see you!","☀️ Good afternoon! Have a blessed time!","✨ Good evening! Glad you are with us!","🌙 Have a blessed night!"]
+},
+ukr: {
+ 'header-title':"Сіль Землі", 'header-subtitle':"Ласкаво просимо до нашої родини", 'section-title':"Розклад служінь",
+ 'menu-home':"🏠 Головна", 'menu-youth':"🙌 Молодіжка", 'menu-alpha':"📖 Альфа-курс", 'menu-conf':"📸 Конференції",
+ 'sum-alpha':"Вівторок: Альфа-курс (19:00)", 'txt-alpha':"Тимчасово відсутній.",
+ 'sum-men':"Середа: Чоловіча молитва (07:00)", 'txt-men':"Час для спільної молитви, зміцнення віри та підтримки чоловіків церкви.",
+ 'sum-refugees':"Четвер: Служіння для біженців від війни (18:00)", 'txt-refugees':"Духовна, душевна та практична підтримка нужденних людей у скрутний час.",
+ 'sum-youth':"Четвер: Підлітково-молодіжне служіння (18:00)", 'txt-youth':"Спілкування, жива музика, ігри та розбір Слова Божого для молоді та підлітків.",
+ 'sum-prayer':"П'ятниця: Молитовне служіння (19:00)", 'txt-prayer':"Збираємося разом для глибокої спільної молитви за церкву, потреби людей та наші родини.",
+ 'sum-sunday':"Неділя: Богослужіння (12:00)", 'txt-sunday':"Головне богослужіння тижня. Чекаємо на вас для спільної молитви, прославлення та розбору Слова Божого.",
+ 'address-text':"📍 Наша адреса: Estonia, Tallinn, Peterburi tee 44/2", 'footer-text':"© 2026 Церква «Сіль Землі»",
+ greet:["🌅 Доброго ранку! Раді бачити вас!","☀️ Доброго дня! Благословенного часу!","✨ Доброго вечора! Раді, що ви з нами!","🌙 Благословенної ночі!"]
+}
+};
+
+function changeLang(lang){
+  const d = langData[lang];
+  for (const id in d) if (id !== 'greet') $(id).textContent = d[id];
+  const h = new Date().getHours();
+  $('welcomeMessage').textContent = d.greet[h>=5&&h<12 ? 0 : h>=12&&h<18 ? 1 : h>=18&&h<23 ? 2 : 3];
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang===lang));
+  document.documentElement.lang = lang==='ukr' ? 'uk' : lang;
+}
+document.querySelectorAll('.lang-btn').forEach(b => b.onclick = () => changeLang(b.dataset.lang));
+changeLang('ru');
+
+window.onscroll = () => {
+  const el = document.documentElement;
+  $("myBar").style.width = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100 + "%";
+  $("scrollTopBtn").classList.toggle("show", el.scrollTop > 300);
+};
+
+// СНЕГ И ГИРЛЯНДА
+$('garland').innerHTML = '<i></i>'.repeat(18);
+for (let i=0;i<30;i++){
+  const f=document.createElement('span'), s=9+Math.random()*9;
+  f.className='flake';
+  f.textContent='❄\uFE0E';
+  f.style.cssText=`left:${Math.random()*100}%;font-size:${s}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*15}s`;
   document.querySelector('header').appendChild(f);
 }
 </script>
 </body>
 </html>
- 
