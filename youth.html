@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Молодёжное служение — Соль Земли</title>
+<title>Альфа-курс — Соль Земли</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -16,22 +16,33 @@ header p{font-size:1.25em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .lang-switcher{position:absolute;top:30px;right:25px;display:flex;gap:6px;z-index:1002}
 .lang-btn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.85em}
 .lang-btn.active{background:#fff;color:#1e3799}
-.menu-btn{position:absolute;top:25px;left:25px;font-size:24px;cursor:pointer;background:#fff;color:#1e3799;border:none;width:50px;height:50px;border-radius:16px;z-index:1001;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:.3s}
-.menu-btn:hover{transform:translateY(-3px) rotate(90deg);background:#edf2f7}
-.side-menu{height:100%;width:0;position:fixed;z-index:2500;top:0;left:0;background:linear-gradient(180deg,#1e3799,#0a1954);overflow-x:hidden;transition:.4s;padding-top:80px;box-shadow:5px 0 25px rgba(0,0,0,.4)}
+.menu-btn{position:absolute;top:25px;left:25px;font-size:24px;cursor:pointer;background:#fff;color:#1e3799;border:none;width:50px;height:50px;border-radius:16px;z-index:1001;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.side-menu{height:100%;width:0;position:fixed;z-index:2500;top:0;left:0;background:linear-gradient(180deg,#1e3799,#0a1954);overflow-x:hidden;transition:width .4s;padding-top:80px;box-shadow:5px 0 25px rgba(0,0,0,.4)}
 .side-menu a{padding:18px 30px;text-decoration:none;font-size:20px;color:#f5f6fa;display:block;transition:.3s;border-left:5px solid transparent;white-space:nowrap}
 .side-menu a:hover{background:rgba(255,255,255,.08);border-left-color:#00cec9;padding-left:40px}
 .side-menu .closebtn{position:absolute;top:20px;right:25px;font-size:36px;cursor:pointer;color:#fff}
-.container{max-width:800px;margin:-40px auto 40px;padding:45px 35px;background:rgba(255,255,255,.98);border-radius:28px;position:relative;z-index:10;box-shadow:0 20px 50px rgba(0,0,0,.1);border-top:3px solid #c9a04e}
-h2{color:#1e3799;font-size:2em;margin-bottom:25px;font-weight:800;text-align:center}
-.quote-box{background:linear-gradient(135deg,#f8fafd,#edf2f9);border-radius:18px;padding:20px 25px;margin-bottom:35px;border-left:5px solid #b83b3f;text-align:center}
-.quote-text{font-style:italic;color:#4a69bd;font-size:1.1em;font-weight:600;transition:opacity .3s}
-.quote-btn{background:none;border:none;color:#7f8c9d;cursor:pointer;font-size:.85em;margin-top:10px;text-decoration:underline;padding:6px}
-.grid-container{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.card{background:#fff;border:1px solid #edf2f7;border-top:5px solid #4a69bd;padding:25px;border-radius:20px;box-shadow:0 5px 15px rgba(0,0,0,.02);transition:.35s}
-.card:hover{transform:translateY(-6px);border-top-color:#00cec9;box-shadow:0 15px 30px rgba(30,55,153,.12)}
-.card h3{color:#1e3799;font-size:1.25em;font-weight:800;margin-bottom:12px}
-.card p{color:#57606f}
+.container{max-width:900px;margin:-40px auto 40px;padding:45px 35px;background:rgba(255,255,255,.98);border-radius:28px;position:relative;z-index:10;box-shadow:0 20px 50px rgba(0,0,0,.1);border-top:3px solid #c9a04e;text-align:center}
+h2{color:#1e3799;font-size:2em;margin-bottom:10px;font-weight:800}
+.status-line{display:inline-block;background:#ffe0e3;color:#d63031;font-weight:700;padding:8px 30px;border-radius:50px;border:2px solid #d63031;margin:10px 0 35px}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:40px}
+.card-item{background:#fff;border:1px solid #edf2f7;border-top:4px solid #4a69bd;padding:30px;border-radius:22px;box-shadow:0 10px 25px rgba(0,0,0,.03);text-align:left;transition:.3s}
+.card-item:nth-child(even){border-top-color:#00cec9}
+.card-item:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(30,55,153,.1)}
+.card-icon{font-size:2.2em;margin-bottom:15px;display:block}
+.card-item h3{color:#1e3799;font-size:1.3em;margin-bottom:10px}
+.card-item p{color:#57606f}
+.ask{background:linear-gradient(160deg,#0a1954,#1e3799);color:#fff;border-radius:22px;padding:30px 20px;margin-bottom:40px}
+.ask h3{font-size:1.35em;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chip{font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:1px solid #f6c65b;border-radius:50px;padding:10px 18px;cursor:pointer}
+.chip.active{background:#f6c65b;color:#0a1954}
+.ask p{margin:20px auto 0;max-width:560px;min-height:3.2em}
+.faq-section{text-align:left;border-top:1px solid #edf2f7;padding-top:35px}
+.faq-section h3{color:#1e3799;font-size:1.5em;margin-bottom:20px;text-align:center}
+.faq-item{background:#f8fafc;border-radius:14px;margin-bottom:12px;overflow:hidden;border:1px solid #edf2f7}
+.faq-question{padding:18px 25px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-answer{padding:0 25px;max-height:0;overflow:hidden;transition:.3s;color:#57606f}
+.faq-item.active .faq-answer{padding:15px 25px 20px;max-height:300px;border-top:1px solid #edf2f7}
 .back-to-top{position:fixed;bottom:30px;right:-60px;width:50px;height:50px;background:#1e3799;color:#fff;border:none;border-radius:50%;font-size:20px;cursor:pointer;z-index:2000;transition:.4s}
 .back-to-top.show{right:30px}
 footer{text-align:center;padding:50px 20px;color:#a4b0be;font-size:.9em}
@@ -42,15 +53,16 @@ footer{text-align:center;padding:50px 20px;color:#a4b0be;font-size:.9em}
 @keyframes tw{50%{opacity:.4}}
 .flake{position:absolute;top:-20px;color:#fff;opacity:.75;line-height:1;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(30px,520px)}}
-@media(max-width:650px){.grid-container{grid-template-columns:1fr}.container{margin:-35px 10px 30px;padding:24px 14px}}
+@media(max-width:750px){.cards-grid{grid-template-columns:1fr;gap:15px}.container{margin:-35px 10px 30px;padding:24px 14px}.card-item{padding:22px}}
 @media(max-width:560px){
 header{padding:calc(150px + env(safe-area-inset-top)) 16px 80px}
 header h1{font-size:2.2em}
+header p{font-size:1.05em}
 .menu-btn{top:calc(20px + env(safe-area-inset-top));left:16px}
 .lang-switcher{top:calc(84px + env(safe-area-inset-top));left:0;right:0;justify-content:center;gap:8px}
 .lang-btn{min-width:56px;min-height:40px}
 .garland{top:env(safe-area-inset-top)}
-h2{font-size:1.5em}
+.faq-question{padding:16px}
 .back-to-top.show{right:16px}
 }
 @media(prefers-reduced-motion:reduce){.flake{display:none}.garland i{animation:none}}
@@ -74,20 +86,40 @@ h2{font-size:1.5em}
 <header>
   <div class="garland" id="garland"></div>
   <button class="menu-btn" onclick="openNav()">☰</button>
-  <h1 id="header-title">Молодёжка</h1>
-  <p id="header-subtitle">Время для общения, дружбы и веры</p>
+  <h1 id="header-title">Альфа-курс</h1>
+  <p id="header-subtitle">Узнай больше о вере, смысле жизни и христианстве</p>
 </header>
 <div class="container">
-  <div class="quote-box">
-    <div class="quote-text" id="quote-display">«Железо железо острит, и человек изощряет взгляд друга своего.» — Притчи 27:17</div>
-    <button class="quote-btn" id="quote-refresh-btn" onclick="refreshQuote()">Другая цитата</button>
+  <h2 id="section-title">О курсе</h2>
+  <div class="status-line" id="status-text">Временно отсутствует</div>
+  <div class="cards-grid">
+    <div class="card-item"><span class="card-icon">🍕</span><h3 id="c1-title">Вкусный ужин</h3><p id="c1-desc">Каждая встреча начинается с бесплатной еды. Это помогает расслабиться, познакомиться ближе и подружиться в уютной обстановке.</p></div>
+    <div class="card-item"><span class="card-icon">🎥</span><h3 id="c2-title">Интересное видео</h3><p id="c2-desc">Мы смотрим короткие увлекательные фильмы на важные темы: о смысле жизни, вере, прощении и поиске истинных ценностей.</p></div>
+    <div class="card-item"><span class="card-icon">🗣️</span><h3 id="c3-title">Открытый диалог</h3><p id="c3-desc">После видео идет обсуждение в малых группах. Вы можете задать абсолютно любой сложный вопрос или просто послушать других.</p></div>
+    <div class="card-item"><span class="card-icon">🤝</span><h3 id="c4-title">Полное уважение</h3><p id="c4-desc">Здесь нет места давлению, спорам или осуждению. Важно любое мнение, вне зависимости от вашей веры и взглядов.</p></div>
   </div>
-  <h2 id="section-title">О наших встречах</h2>
-  <div class="grid-container">
-    <div class="card"><h3 id="title-what">Что мы делаем?</h3><p id="txt-what">Мы собираемся каждый четверг в 18:00. Общаемся, делимся новостями из жизни, поддерживаем друг друга и вместе круто проводим время.</p></div>
-    <div class="card"><h3 id="title-hobbies">Чем любим заниматься?</h3><p id="txt-hobbies">Поем современные и драйвовые песни прославления, пьем вкусный чай с печеньем, играем в настольные игры и устраиваем интерактивы.</p></div>
-    <div class="card"><h3 id="title-who">Кого ждём?</h3><p id="txt-who">Рады видеть абсолютно каждого подростка и студента в возрасте от 12 до 30 лет. Совершенно неважно, как давно ты знаком с церковью!</p></div>
-    <div class="card"><h3 id="title-faith">Для чего наша вера?</h3><p id="txt-faith">Мы открыто обсуждаем сложные, актуальные жизненные вопросы сквозь призму Библии, находя реальные ответы и духовно взрослея вместе.</p></div>
+
+  <div class="ask">
+    <h3 id="ask-title">Если бы вы могли задать Богу один вопрос, каким бы он был?</h3>
+    <div class="chips">
+      <button class="chip" id="b1">В чём смысл моей жизни?</button>
+      <button class="chip" id="b2">Почему есть страдания?</button>
+      <button class="chip" id="b3">Ты слышишь меня?</button>
+      <button class="chip" id="b4">Можно ли меня простить?</button>
+    </div>
+    <p id="ask-answer" aria-live="polite">Выберите вопрос, который вам ближе.</p>
+  </div>
+
+  <div class="faq-section">
+    <h3 id="faq-main-title">Часто задаваемые вопросы</h3>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)"><span id="q1-t">Для кого этот курс?</span><span>+</span></div>
+      <div class="faq-answer" id="q1-a">Для всех желающих! Для тех, кто ищет ответы, сомневается или просто хочет найти хороших друзей.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)"><span id="q2-t">Сколько это стоит?</span><span>+</span></div>
+      <div class="faq-answer" id="q2-a">Курс полностью бесплатный. Ужин, материалы и фильмы предоставляются нашей церковью в подарок.</div>
+    </div>
   </div>
 </div>
 <button class="back-to-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
@@ -100,68 +132,78 @@ function closeNav(){ $("mySidenav").style.width="0"; }
 document.addEventListener('pointerdown', e => {
   if (!$("mySidenav").contains(e.target) && !e.target.closest('.menu-btn')) closeNav();
 });
+function toggleFaq(el){
+  const open = el.parentElement.classList.toggle('active');
+  el.lastElementChild.textContent = open ? '−' : '+';
+}
 
-const ids = ['header-title','header-subtitle','section-title','menu-home','menu-youth','menu-alpha','menu-conf','title-what','txt-what','title-hobbies','txt-hobbies','title-who','txt-who','title-faith','txt-faith','quote-refresh-btn','footer-text'];
+const ids = ['header-title','header-subtitle','section-title','menu-home','menu-youth','menu-alpha','menu-conf','status-text','c1-title','c1-desc','c2-title','c2-desc','c3-title','c3-desc','c4-title','c4-desc','faq-main-title','q1-t','q1-a','q2-t','q2-a','ask-title','b1','b2','b3','b4','ask-answer','footer-text'];
 const texts = {
 ru: ids.map(id => $(id).textContent),
-et: ["Noorteõhtu","Aeg suhtlemiseks, sõpruseks ja usuks","Meie kohtumistest",
-"🏠 Pealeht","🙌 Noorteõhtu","📖 Alfa kursus","📸 Konverentsid",
-"Mida me teeme?","Koguneme iga neljapäev kell 18:00. Suhtleme, jagame oma elukuulumisi, toetame üksteist ja veedame koos suurepäraselt aega.",
-"Millega meile meeldib tegeleda?","Laulame kaasaegseid ja elavaid ülistuslaule, joome maitsvat teed küpsistega, mängime lauamänge ja korraldame mänge.",
-"Keda me ootame?","Oleme rõõmsad igat teismelist ja üliõpilast vanuses 12 kuni 30 aastat. Üldse pole oluline, kui kaua sa oled kirikuga tuttav olnud!",
-"Milleks on meie usk?","Arutleme avatult keeruliste ja aktuaalsete eluküsimuste üle Piibli vaatenurgast, leides tõelisi vastuseid ja kasvades koos vaimselt.",
-"Uus tsitaat","© 2026 Kogudus «Maa Sool»"],
-en: ["Youth Ministry","A time for fellowship, friendship, and faith","About Our Meetings",
-"🏠 Home","🙌 Youth Ministry","📖 Alpha Course","📸 Conferences",
-"What do we do?","We gather every Thursday at 18:00. We socialize, share life updates, support each other, and have a great time together.",
-"What do we like to do?","We sing modern and energetic worship songs, drink tasty tea with cookies, play board games, and do fun activities.",
-"Who are we waiting for?","We welcome every teenager and student aged 12 to 30. It doesn't matter at all how long you've been attending church!",
-"What is our faith for?","We openly discuss complex, relevant life issues through the lens of the Bible, finding real answers and growing spiritually together.",
-"New quote","© 2026 Church 'Salt of the Earth'"],
-ukr: ["Молодіжка","Час для спілкування, дружби та віри","Про наші зустрічі",
-"🏠 Головна","🙌 Молодіжка","📖 Альфа-курс","📸 Конференції",
-"Що ми робимо?","Ми збираємося щочетверга о 18:00. Спілкуємося, ділимося новинами з життя, підтримуємо один одного та разом круто проводимо час.",
-"Чим любимо займатися?","Співаємо сучасні та драйвові пісні прославлення, п'ємо смачний чай із печивом, граємо в настільні ігри та влаштовуємо інтерактиви.",
-"На кого чекаємо?","Раді бачити абсолютно кожного підлітка та студента віком від 12 до 30 років. Зовсім неважливо, як давно ти знайомий з церквою!",
-"Для чого наша віра?","Ми відкрито обговорюємо складні, актуальні життєві питання крізь призму Біблії, знаходячи реальні відповіді та духовно зростаючи разом.",
-"Інша цитата","© 2026 Церква «Сіль Землі»"]
+et: ["Alfa kursus","Uuri lähemalt usust, elumõttest ja kristlusest","Kursusest",
+"🏠 Pealeht","🙌 Noorteõhtu","📖 Alfa kursus","📸 Konverentsid","Ajutiselt puudub",
+"Maitsev õhtusöök","Iga kohtumine algab tasuta toiduga. See aitab lõõgastuda, üksteist paremini tundma õppida ja hubases õhkkonnas sõbruneda.",
+"Huvitav video","Vaatame lühikesi põnevaid filme olulistel teemadel: elumõttest, usust, andestusest ja tõeliste väärtuste otsimisest.",
+"Avatud dialoog","Pärast videot toimub arutelu väikestes rühmades. Võite küsida täiesti mis tahes keerulise küsimuse või lihtsalt teisi kuulata.",
+"Täielik austus","Siin pole kohta survele, vaidlustele ega hukkamõistule. Iga arvamus on oluline, olenemata teie usust ja vaadetest.",
+"Korduma kippuvad küsimused","Kellele see kursus on mõeldud?","Kõigile soovijatele! Neile, kes otsivad vastuseid, kahtlevad või tahavad lihtsalt leida häid sõpru.",
+"Kui palju see maksab?","Kursus on täiesti tasuta. Õhtusöök, materjalid ja filmid on meie koguduse poolt kingituseks.",
+"Kui saaksid esitada Jumalale ühe küsimuse, mis see oleks?","Mis on mu elu mõte?","Miks on kannatused?","Kas Sa kuuled mind?","Kas mulle saab andestada?","Vali küsimus, mis sind kõnetab.",
+"© 2026 Kogudus «Maa Sool»"],
+en: ["Alpha Course","Explore faith, life's meaning, and Christianity","About the Course",
+"🏠 Home","🙌 Youth Ministry","📖 Alpha Course","📸 Conferences","Temporarily unavailable",
+"Great Food","Every session starts with a free meal. This helps everyone relax, connect, and make new friends in a cozy atmosphere.",
+"Engaging Video","We watch short, captivating films on key topics: the meaning of life, faith, forgiveness, and searching for true values.",
+"Open Conversation","After the film, we discuss it in small groups. You can ask absolutely any tough question or simply listen to others.",
+"Mutual Respect","There is no pressure, arguments, or judgment here. Every opinion matters, regardless of your faith or background.",
+"Frequently Asked Questions","Who is this course for?","Anyone! For those exploring answers, having doubts, or just looking to connect with friendly people.",
+"How much does it cost?","The course is completely free. Dinner, materials, and films are provided as a gift from our church.",
+"If you could ask God one question, what would it be?","What is the meaning of my life?","Why is there suffering?","Do You hear me?","Can I be forgiven?","Choose the question closest to you.",
+"© 2026 Church 'Salt of the Earth'"],
+ukr: ["Альфа-курс","Дізнайся більше про віру, сенс життя та християнство","Про курс",
+"🏠 Головна","🙌 Молодіжка","📖 Альфа-курс","📸 Конференції","Тимчасово відсутній",
+"Смачна вечеря","Кожна зустріч починається з безкоштовної їжі. Це допомагає розслабитися, познайомитися ближче та подружитися в затишній обстановці.",
+"Цікаве відео","Ми дивимося короткі захоплюючі фільми на важливі теми: про сенс життя, віру, прощення та пошук істинних цінностей.",
+"Відкритий діалог","Після відео йде обговорення в малих групах. Ви можете задати абсолютно будь-яке складне питання або просто послухати інших.",
+"Повна повага","Тут немає місця тиску, суперечкам чи осуду. Важлива будь-яка думка, незалежно від вашої віри та поглядів.",
+"Часті питання","Для кого цей курс?","Для всіх бажаючих! Для тих, хто шукає відповіді, сумнівається або просто хоче знайти хороших друзів.",
+"Скільки це коштує?","Курс повністю безкоштовний. Вечеря, матеріали та фільми надаються нашою церквою в подарунок.",
+"Якби ви могли поставити Богу одне питання, яким би воно було?","У чому сенс мого життя?","Чому є страждання?","Ти чуєш мене?","Чи можна мене простити?","Оберіть питання, яке вам ближче.",
+"© 2026 Церква «Сіль Землі»"]
+};
+const answers = {
+ru: ["Об этом спрашивают очень многие. На Альфа-курсе можно искать ответ вместе, за ужином и без спешки.",
+"Это один из самых трудных вопросов. Мы не отделываемся готовыми фразами: его можно честно обсудить в группе.",
+"Христиане верят, что Бог слышит. Приходите поговорить о молитве, даже если вы сомневаетесь.",
+"Христиане верят, что прощение открыто каждому. О нём мы много говорим на курсе."],
+et: ["Seda küsivad paljud. Alfa kursusel saab koos vastust otsida, õhtusöögi kõrval ja kiirustamata.",
+"See on üks raskemaid küsimusi. Valmis fraasidega me ei piirdu: seda saab rühmas ausalt arutada.",
+"Kristlased usuvad, et Jumal kuuleb. Tule räägime palvest, isegi kui sa kahtled.",
+"Kristlased usuvad, et andestus on avatud igaühele. Sellest räägime kursusel palju."],
+en: ["Many people ask this. At Alpha we can look for an answer together, over dinner and without rushing.",
+"This is one of the hardest questions. We don't settle for easy phrases: you can discuss it honestly in a group.",
+"Christians believe God does hear. Come and talk about prayer, even if you have doubts.",
+"Christians believe forgiveness is open to everyone. We talk a lot about it on the course."],
+ukr: ["Про це запитують дуже багато людей. На Альфа-курсі можна шукати відповідь разом, за вечерею і без поспіху.",
+"Це одне з найважчих питань. Ми не відбуваємося готовими фразами: його можна чесно обговорити в групі.",
+"Християни вірять, що Бог чує. Приходьте поговорити про молитву, навіть якщо ви сумніваєтеся.",
+"Християни вірять, що прощення відкрите кожному. Про нього ми багато говоримо на курсі."]
 };
 
-const quotes = {
-ru: ["«Железо железо острит, и человек изощряет взгляд друга своего.» — Притчи 27:17",
-"«Никто да не пренебрегает юностью твоею; но будь образцом для верных...» — 1 Тим. 4:12",
-"Настоящая дружба умножает радости и делит горести пополам.",
-"Вера — это не просто знание о Боге, это доверие Ему в каждый момент жизни."],
-et: ["«Raud ihub rauda ja inimene ihub oma ligimest.» — Õpetussõnad 27:17",
-"«Ükski ärgu põlgaku sinu noorust, vaid ole usklikele eeskujuks...» — 1. Timoteose 4:12",
-"Tõeline sõprus korrutab rõõme ja jagab muresid pooleks.",
-"Usk ei ole lihtsalt teadmine Jumalast, see on Tema usaldamine igal eluhetkel."],
-en: ["“As iron sharpens iron, so one person sharpens another.” — Proverbs 27:17",
-"“Don’t let anyone look down on you because you are young, but set an example...” — 1 Tim. 4:12",
-"True friendship multiplies joys and divides sorrows in half.",
-"Faith is not just knowing about God, it is trusting Him at every moment of life."],
-ukr: ["«Залізо залізо гострить, і людина гострить погляд друга свого.» — Притчі 27:17",
-"«Нехай ніхто не гордує твоїм молодим віком, але будь зразком для вірних...» — 1 Тим. 4:12",
-"Справжня дружба примножує радості та ділить прикрості навпіл.",
-"Віра — це не просто знання про Бога, це довіра Йому в кожен момент життя."]
-};
-
-let currentLang = 'ru';
-function refreshQuote(){
-  const q = $("quote-display");
-  q.style.opacity = 0;
-  setTimeout(() => {
-    const list = quotes[currentLang];
-    q.textContent = list[Math.floor(Math.random()*list.length)];
-    q.style.opacity = 1;
-  }, 250);
-}
+let currentLang = 'ru', picked = -1;
+const chips = [...document.querySelectorAll('.chip')];
+function showAnswer(){ if (picked >= 0) $('ask-answer').textContent = answers[currentLang][picked]; }
+chips.forEach((c,i) => c.onclick = () => {
+  picked = i;
+  chips.forEach(x => x.classList.toggle('active', x===c));
+  showAnswer();
+});
 function changeLang(lang){
   currentLang = lang;
   ids.forEach((id,i) => $(id).textContent = texts[lang][i]);
+  showAnswer();
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang===lang));
   document.documentElement.lang = lang==='ukr' ? 'uk' : lang;
-  refreshQuote();
 }
 document.querySelectorAll('.lang-btn').forEach(b => b.onclick = () => changeLang(b.dataset.lang));
 
