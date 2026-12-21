@@ -1,197 +1,81 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Альфа-курс — Соль Земли</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { 
-            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; 
-            background: #f4f6f9; 
-            color: #2c3e50; 
-            line-height: 1.6; 
-            overflow-x: hidden;
-        }
-        
-        /* ВЕРХНИЙ ПРОГРЕСС-БАР */
-        .progress-bar { 
-            position: fixed; top: 0; left: 0; width: 0%; height: 4px; 
-            background: linear-gradient(to right, #00cec9, #4a69bd); 
-            z-index: 3000; transition: width 0.1s ease-out; 
-        }
-        
-        /* ШАПКА */
-        header { 
-            background: linear-gradient(rgba(15, 32, 108, 0.6), rgba(9, 18, 54, 0.9)), url('logo.jpg');
-            background-size: cover; 
-            background-position: center; 
-            color: white; 
-            padding: 130px 20px 100px 20px; 
-            text-align: center; 
-            position: relative; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        header h1 { font-size: 3.2em; font-weight: 800; margin-bottom: 8px; text-shadow: 0 4px 15px rgba(0,0,0,0.6); }
-        header p { font-size: 1.25em; opacity: 0.95; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
-        
-        /* ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ */
-        .lang-switcher {
-            position: absolute; top: 25px; right: 25px; display: flex; gap: 6px; z-index: 1002;
-        }
-        .lang-btn {
-            background: rgba(255, 255, 255, 0.2); color: white; border: 1px solid rgba(255, 255, 255, 0.4);
-            padding: 7px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85em;
-            transition: all 0.2s ease; backdrop-filter: blur(5px);
-        }
-        .lang-btn:hover { background: rgba(255, 255, 255, 0.4); }
-        .lang-btn.active {
-            background: white; color: #1e3799; border-color: white; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
-
-        /* ИСПРАВЛЕННАЯ КНОПКА МЕНЮ */
-        .menu-btn { 
-            position: absolute; top: 25px; left: 25px; font-size: 24px; cursor: pointer; background: white; 
-            color: #1e3799; border: none; width: 50px; height: 50px; border-radius: 16px; 
-            display: flex; align-items: center; justify-content: center; z-index: 1001; 
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;
-        }
-        .menu-btn:hover { transform: translateY(-3px); background: #edf2f7; }
-        
-        /* ИСПРАВЛЕННОЕ БОКОВОЕ МЕНЮ */
-        .side-menu { 
-            height: 100%; width: 0; position: fixed; z-index: 2500; top: 0; left: 0; 
-            background: linear-gradient(180deg, #1e3799, #0a1954); overflow-x: hidden; 
-            transition: width 0.4s ease; padding-top: 80px; box-shadow: 5px 0 25px rgba(0,0,0,0.4); 
-        }
-        .side-menu a { padding: 18px 30px; text-decoration: none; font-size: 20px; color: #f5f6fa; display: block; transition: 0.3s; border-left: 5px solid transparent; white-space: nowrap; }
-        .side-menu a:hover { background: rgba(255,255,255,0.08); border-left-color: #00cec9; padding-left: 40px; color: white; }
-        .side-menu .closebtn { position: absolute; top: 20px; right: 25px; font-size: 36px; cursor: pointer; color: white; }
-        
-        /* КОНТЕЙНЕР */
-        .container { 
-            max-width: 900px; margin: -40px auto 40px auto; padding: 45px 35px; 
-            background: rgba(255, 255, 255, 0.98); border-radius: 28px; position: relative; z-index: 10; 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.1); backdrop-filter: blur(10px); 
-            text-align: center;
-        }
-        .container h2 { color: #1e3799; font-size: 2em; margin-bottom: 10px; font-weight: 800; }
-
-        /* КРАСНАЯ ЛИНЕЙНАЯ НАДПИСЬ */
-        .status-line {
-            display: inline-block;
-            background: #ffe0e3;
-            color: #d63031;
-            font-weight: 700;
-            font-size: 1.05em;
-            padding: 8px 30px;
-            border-radius: 50px;
-            border: 2px solid #d63031;
-            margin: 10px 0 35px 0;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 15px rgba(214, 48, 49, 0.15);
-        }
-
-        /* ДИЗАЙН ЧЕТЫРЕХ КВАДРАТОВ */
-        .cards-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-        .card-item {
-            background: #ffffff;
-            border: 1px solid #edf2f7;
-            padding: 30px;
-            border-radius: 22px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
-            text-align: left;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .card-item::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: #4a69bd;
-        }
-        .card-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(30, 55, 153, 0.1);
-        }
-        .card-item:nth-child(even)::before { background: #00cec9; }
-        
-        .card-icon { font-size: 2.2em; margin-bottom: 15px; display: block; }
-        .card-item h3 { color: #1e3799; font-size: 1.3em; margin-bottom: 10px; font-weight: 700; }
-        .card-item p { color: #57606f; font-size: 0.98em; line-height: 1.6; }
-
-        /* МОЯ ФИШЕЧКА: ИНТЕРАКТИВНЫЙ БЛОК FAQ */
-        .faq-section {
-            margin-top: 20px;
-            text-align: left;
-            border-top: 1px solid #edf2f7;
-            padding-top: 35px;
-        }
-        .faq-section h3 { color: #1e3799; font-size: 1.5em; margin-bottom: 20px; font-weight: 800; text-align: center; }
-        
-        .faq-item {
-            background: #f8fafc;
-            border-radius: 14px;
-            margin-bottom: 12px;
-            overflow: hidden;
-            border: 1px solid #edf2f7;
-        }
-        .faq-question {
-            padding: 18px 25px;
-            font-weight: 700;
-            color: #2c3e50;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.2s;
-        }
-        .faq-question:hover { background: #edf2f7; }
-        .faq-answer {
-            padding: 0 25px;
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.3s ease-out;
-            color: #57606f;
-            font-size: 0.98em;
-        }
-        .faq-item.active .faq-answer {
-            padding: 15px 25px 20px 25px;
-            max-height: 200px;
-            border-top: 1px solid #edf2f7;
-        }
-
-        @media (max-width: 750px) {
-            header h1 { font-size: 2.4em; }
-            .container { padding: 30px 20px; }
-            .cards-grid { grid-template-columns: 1fr; gap: 15px; }
-        }
-        
-        .back-to-top { 
-            position: fixed; bottom: 30px; right: -60px; width: 50px; height: 50px; 
-            background: #1e3799; color: white; border: none; border-radius: 50px; 
-            font-size: 20px; cursor: pointer; z-index: 2000; box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
-            transition: all 0.4s ease; display: flex; align-items: center; justify-content: center; 
-        }
-        .back-to-top.show { right: 30px; }
-        
-        footer { text-align: center; padding: 50px 20px; color: #a4b0be; font-size: 0.9em; font-weight: 500; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Альфа-курс — Соль Земли</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;background:#f4f6f9;color:#2c3e50;line-height:1.6;overflow-x:hidden}
+.progress-bar{position:fixed;top:0;left:0;width:0;height:4px;background:linear-gradient(to right,#00cec9,#4a69bd);z-index:3000}
+header{background:linear-gradient(rgba(15,32,108,.25),rgba(9,18,54,.6)),url('logo.jpg') center/cover no-repeat #0a1954;color:#fff;padding:130px 20px 100px;text-align:center;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+header h1{font-size:3.2em;font-weight:800;margin-bottom:8px;text-shadow:0 4px 15px rgba(0,0,0,.6)}
+header h1::before{content:"✦";display:block;font-size:.5em;color:#f6c65b}
+header p{font-size:1.25em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.lang-switcher{position:absolute;top:30px;right:25px;display:flex;gap:6px;z-index:1002}
+.lang-btn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.85em}
+.lang-btn.active{background:#fff;color:#1e3799}
+.menu-btn{position:absolute;top:25px;left:25px;font-size:24px;cursor:pointer;background:#fff;color:#1e3799;border:none;width:50px;height:50px;border-radius:16px;z-index:1001;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.side-menu{height:100%;width:0;position:fixed;z-index:2500;top:0;left:0;background:linear-gradient(180deg,#1e3799,#0a1954);overflow-x:hidden;transition:width .4s;padding-top:80px;box-shadow:5px 0 25px rgba(0,0,0,.4)}
+.side-menu a{padding:18px 30px;text-decoration:none;font-size:20px;color:#f5f6fa;display:block;transition:.3s;border-left:5px solid transparent;white-space:nowrap}
+.side-menu a:hover{background:rgba(255,255,255,.08);border-left-color:#00cec9;padding-left:40px}
+.side-menu .closebtn{position:absolute;top:20px;right:25px;font-size:36px;cursor:pointer;color:#fff}
+.container{max-width:900px;margin:-40px auto 40px;padding:45px 35px;background:rgba(255,255,255,.98);border-radius:28px;position:relative;z-index:10;box-shadow:0 20px 50px rgba(0,0,0,.1);border-top:3px solid #c9a04e;text-align:center}
+h2{color:#1e3799;font-size:2em;margin-bottom:10px;font-weight:800}
+.status-line{display:inline-block;background:#ffe0e3;color:#d63031;font-weight:700;padding:8px 30px;border-radius:50px;border:2px solid #d63031;margin:10px 0 35px}
+.cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-bottom:40px}
+.card-item{background:#fff;border:1px solid #edf2f7;border-top:4px solid #4a69bd;padding:30px;border-radius:22px;box-shadow:0 10px 25px rgba(0,0,0,.03);text-align:left;transition:.3s}
+.card-item:nth-child(even){border-top-color:#00cec9}
+.card-item:hover{transform:translateY(-5px);box-shadow:0 15px 35px rgba(30,55,153,.1)}
+.card-icon{font-size:2.2em;margin-bottom:15px;display:block}
+.card-item h3{color:#1e3799;font-size:1.3em;margin-bottom:10px}
+.card-item p{color:#57606f}
+.ask{background:linear-gradient(160deg,#0a1954,#1e3799);color:#fff;border-radius:22px;padding:30px 20px;margin-bottom:40px}
+.ask h3{font-size:1.35em;margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chip{font:inherit;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:1px solid #f6c65b;border-radius:50px;padding:10px 18px;cursor:pointer}
+.chip.active{background:#f6c65b;color:#0a1954}
+.ask p{margin:20px auto 0;max-width:560px;min-height:3.2em}
+.faq-section{text-align:left;border-top:1px solid #edf2f7;padding-top:35px}
+.faq-section h3{color:#1e3799;font-size:1.5em;margin-bottom:20px;text-align:center}
+.faq-item{background:#f8fafc;border-radius:14px;margin-bottom:12px;overflow:hidden;border:1px solid #edf2f7}
+.faq-question{padding:18px 25px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq-answer{padding:0 25px;max-height:0;overflow:hidden;transition:.3s;color:#57606f}
+.faq-item.active .faq-answer{padding:15px 25px 20px;max-height:300px;border-top:1px solid #edf2f7}
+.back-to-top{position:fixed;bottom:30px;right:-60px;width:50px;height:50px;background:#1e3799;color:#fff;border:none;border-radius:50%;font-size:20px;cursor:pointer;z-index:2000;transition:.4s}
+.back-to-top.show{right:30px}
+footer{text-align:center;padding:50px 20px;color:#a4b0be;font-size:.9em}
+.garland{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid #2f6b4f;pointer-events:none}
+.garland i{width:7px;height:11px;border-radius:50%;background:currentColor;color:#f6c65b;box-shadow:0 0 9px 2px;animation:tw 3s infinite}
+.garland i:nth-child(3n){color:#e0575b;animation-delay:1s}
+.garland i:nth-child(3n+1){color:#7fc8a0;animation-delay:2s}
+@keyframes tw{50%{opacity:.4}}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.75;line-height:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,520px)}}
+@media(max-width:750px){.cards-grid{grid-template-columns:1fr;gap:15px}.container{margin:-35px 10px 30px;padding:24px 14px}.card-item{padding:22px}}
+@media(max-width:560px){
+header{padding:calc(150px + env(safe-area-inset-top)) 16px 80px}
+header h1{font-size:2.2em}
+header p{font-size:1.05em}
+.menu-btn{top:calc(20px + env(safe-area-inset-top));left:16px}
+.lang-switcher{top:calc(84px + env(safe-area-inset-top));left:0;right:0;justify-content:center;gap:8px}
+.lang-btn{min-width:56px;min-height:40px}
+.garland{top:env(safe-area-inset-top)}
+.faq-question{padding:16px}
+.back-to-top.show{right:16px}
+}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.garland i{animation:none}}
+</style>
 </head>
 <body>
-
 <div class="progress-bar" id="myBar"></div>
-
 <div class="lang-switcher">
-    <button class="lang-btn active" onclick="changeLang('ru')">RU</button>
-    <button class="lang-btn" onclick="changeLang('et')">ET</button>
-    <button class="lang-btn" onclick="changeLang('en')">EN</button>
-    <button class="lang-btn" onclick="changeLang('ukr')">UKR</button>
+  <button class="lang-btn active" data-lang="ru">RU</button>
+  <button class="lang-btn" data-lang="et">ET</button>
+  <button class="lang-btn" data-lang="en">EN</button>
+  <button class="lang-btn" data-lang="ukr">UKR</button>
 </div>
-
 <div id="mySidenav" class="side-menu">
   <span class="closebtn" onclick="closeNav()">×</span>
   <a href="index.html" id="menu-home">🏠 Главная</a>
@@ -199,176 +83,144 @@
   <a href="alpha.html" id="menu-alpha">📖 Альфа-курс</a>
   <a href="conference.html" id="menu-conf">📸 Конференции</a>
 </div>
-
 <header>
-    <button class="menu-btn" onclick="openNav()">☰</button>
-    <h1 id="header-title">Альфа-курс</h1>
-    <p id="header-subtitle">Узнай больше о вере, смысле жизни и христианстве</p>
+  <div class="garland" id="garland"></div>
+  <button class="menu-btn" onclick="openNav()">☰</button>
+  <h1 id="header-title">Альфа-курс</h1>
+  <p id="header-subtitle">Узнай больше о вере, смысле жизни и христианстве</p>
 </header>
-
 <div class="container">
-    <h2 id="section-title">О курсе</h2>
-    
-    <div class="status-line" id="status-text">Временно отсутствует</div>
-    
-    <div class="cards-grid">
-        <div class="card-item">
-            <span class="card-icon">🍕</span>
-            <h3 id="c1-title">Вкусный ужин</h3>
-            <p id="c1-desc">Каждая встреча начинается с бесплатной еды. Это помогает расслабиться, познакомиться ближе и подружиться в уютной обстановке.</p>
-        </div>
-        <div class="card-item">
-            <span class="card-icon">🎥</span>
-            <h3 id="c2-title">Интересное видео</h3>
-            <p id="c2-desc">Мы смотрим короткие увлекательные фильмы на важные темы: о смысле жизни, вере, прощении и поиске истинных ценностей.</p>
-        </div>
-        <div class="card-item">
-            <span class="card-icon">🗣️</span>
-            <h3 id="c3-title">Открытый диалог</h3>
-            <p id="c3-desc">После видео идет обсуждение в малых группах. Вы можете задать абсолютно любой сложный вопрос или просто послушать других.</p>
-        </div>
-        <div class="card-item">
-            <span class="card-icon">🤝</span>
-            <h3 id="c4-title">Полное уважение</h3>
-            <p id="c4-desc">Здесь нет места давлению, спорам или осуждению. Важно любое мнение, вне зависимости от вашей веры и взглядов.</p>
-        </div>
-    </div>
+  <h2 id="section-title">О курсе</h2>
+  <div class="status-line" id="status-text">Временно отсутствует</div>
+  <div class="cards-grid">
+    <div class="card-item"><span class="card-icon">🍕</span><h3 id="c1-title">Вкусный ужин</h3><p id="c1-desc">Каждая встреча начинается с бесплатной еды. Это помогает расслабиться, познакомиться ближе и подружиться в уютной обстановке.</p></div>
+    <div class="card-item"><span class="card-icon">🎥</span><h3 id="c2-title">Интересное видео</h3><p id="c2-desc">Мы смотрим короткие увлекательные фильмы на важные темы: о смысле жизни, вере, прощении и поиске истинных ценностей.</p></div>
+    <div class="card-item"><span class="card-icon">🗣️</span><h3 id="c3-title">Открытый диалог</h3><p id="c3-desc">После видео идет обсуждение в малых группах. Вы можете задать абсолютно любой сложный вопрос или просто послушать других.</p></div>
+    <div class="card-item"><span class="card-icon">🤝</span><h3 id="c4-title">Полное уважение</h3><p id="c4-desc">Здесь нет места давлению, спорам или осуждению. Важно любое мнение, вне зависимости от вашей веры и взглядов.</p></div>
+  </div>
 
-    <div class="faq-section">
-        <h3 id="faq-main-title">Часто задаваемые вопросы</h3>
-        
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleFaq(this)"><span id="q1-t">Для кого этот курс?</span><span>+</span></div>
-            <div class="faq-answer" id="q1-a">Для всех желающих! Для тех, кто ищет ответы, сомневается или просто хочет найти хороших друзей.</div>
-        </div>
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleFaq(this)"><span id="q2-t">Сколько это стоит?</span><span>+</span></div>
-            <div class="faq-answer" id="q2-a">Курс полностью бесплатный. Ужин, материалы и фильмы предоставляются нашей церковью в подарок.</div>
-        </div>
+  <div class="ask">
+    <h3 id="ask-title">Если бы вы могли задать Богу один вопрос, каким бы он был?</h3>
+    <div class="chips">
+      <button class="chip" id="b1">В чём смысл моей жизни?</button>
+      <button class="chip" id="b2">Почему есть страдания?</button>
+      <button class="chip" id="b3">Ты слышишь меня?</button>
+      <button class="chip" id="b4">Можно ли меня простить?</button>
     </div>
+    <p id="ask-answer" aria-live="polite">Выберите вопрос, который вам ближе.</p>
+  </div>
+
+  <div class="faq-section">
+    <h3 id="faq-main-title">Часто задаваемые вопросы</h3>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)"><span id="q1-t">Для кого этот курс?</span><span>+</span></div>
+      <div class="faq-answer" id="q1-a">Для всех желающих! Для тех, кто ищет ответы, сомневается или просто хочет найти хороших друзей.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)"><span id="q2-t">Сколько это стоит?</span><span>+</span></div>
+      <div class="faq-answer" id="q2-a">Курс полностью бесплатный. Ужин, материалы и фильмы предоставляются нашей церковью в подарок.</div>
+    </div>
+  </div>
 </div>
-
-<button class="back-to-top" id="scrollTopBtn" onclick="scrollToTop()">▲</button>
-
+<button class="back-to-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
 <footer id="footer-text">© 2026 Церковь «Соль Земли»</footer>
 
 <script>
-// Исправленные функции открытия/закрытия меню
-function openNav() { document.getElementById("mySidenav").style.width = "290px"; }
-function closeNav() { document.getElementById("mySidenav").style.width = "0"; }
-
-// Закрытие меню при клике в любое свободное место экрана
-document.addEventListener('click', function(event) {
-    var menu = document.getElementById("mySidenav");
-    var btn = document.querySelector(".menu-btn");
-    if (menu.style.width === "290px" && !menu.contains(event.target) && event.target !== btn) { closeNav(); }
+const $ = id => document.getElementById(id);
+function openNav(){ $("mySidenav").style.width="290px"; }
+function closeNav(){ $("mySidenav").style.width="0"; }
+document.addEventListener('pointerdown', e => {
+  if (!$("mySidenav").contains(e.target) && !e.target.closest('.menu-btn')) closeNav();
 });
-
-// Переключение FAQ
-function toggleFaq(element) {
-    const item = element.parentElement;
-    item.classList.toggle('active');
-    const symbol = element.querySelector('span:last-child');
-    symbol.textContent = item.classList.contains('active') ? '−' : '+';
+function toggleFaq(el){
+  const open = el.parentElement.classList.toggle('active');
+  el.lastElementChild.textContent = open ? '−' : '+';
 }
 
-// СЛОВАРЬ ЛОКАЛИЗАЦИИ
-const langData = {
-    ru: {
-        headerTitle: "Альфа-курс", headerSubtitle: "Узнай больше о вере, смысле жизни и христианстве", sectionTitle: "О курсе",
-        menuHome: "🏠 Главная", menuYouth: "🙌 Молодёжка", menuAlpha: "📖 Альфа-курс", menuConf: "📸 Конференции",
-        status: "Временно отсутствует",
-        c1Title: "Вкусный ужин", c1Desc: "Каждая встреча начинается с бесплатной еды. Это помогает расслабиться, познакомиться ближе и подружиться в уютной обстановке.",
-        c2Title: "Интересное видео", c2Desc: "Мы смотрим короткие увлекательные фильмы на важные темы: о смысле жизни, вере, прощении и поиске истинных ценностей.",
-        c3Title: "Открытый диалог", c3Desc: "После видео идет обсуждение в малых группах. Вы можете задать абсолютно любой сложный вопрос или просто послушать других.",
-        c4Title: "Полное уважение", c4Desc: "Здесь нет места давлению, спорам или осуждению. Важно любое мнение, вне зависимости от вашей веры и взглядов.",
-        faqTitle: "Часто задаваемые вопросы", q1T: "Для кого этот курс?", q1A: "Для всех желающих! Для тех, кто ищет ответы, сомневается или просто хочет найти хороших друзей.",
-        q2T: "Сколько это стоит?", q2A: "Курс полностью бесплатный. Ужин, материалы и фильмы предоставляются нашей церковью в подарок.",
-        footer: "© 2026 Церковь «Соль Земли»"
-    },
-    et: {
-        headerTitle: "Alfa kursus", headerSubtitle: "Uuri lähemalt usust, elumõttest ja kristlusest", sectionTitle: "Kursusest",
-        menuHome: "🏠 Pealeht", menuYouth: "🙌 Noorteõhtu", menuAlpha: "📖 Alfa kursus", menuConf: "📸 Konverentsid",
-        status: "Ajutiselt puudub",
-        c1Title: "Maitsev õhtusöök", c1Desc: "Iga kohtumine algab tasuta toiduga. See aitab lõõgastuda, üksteist paremini tundma õppida ja hubases õhkkonnas sõbruneda.",
-        c2Title: "Huvitav video", c2Desc: "Vaatame lühikesi põnevaid filme olulistel teemadel: elumõttest, usust, andestusest ja tõeliste väärtuste otsimisest.",
-        c3Title: "Avatud dialoog", c3Desc: "Pärast videot toimub arutelu väikestes rühmades. Võite küsida täiesti mis tahes keerulise küsimuse või lihtsalt teisi kuulata.",
-        c4Title: "Täielik austus", c4Desc: "Siin pole kohta survele, vaidlustele ega hukkamõistule. Iga arvamus on oluline, olenemata teie usust ja vaadetest.",
-        faqTitle: "Korduma kippuvad küsimused", q1T: "Kellele see kursus on mõeldud?", q1A: "Kõigile soovijatele! Neile, kes otsivad vastuseid, kahtlevad või tahavad lihtsalt leida häid sõpru.",
-        q2T: "Kui palju see maksab?", q2A: "Kursus on täiesti tasuta. Õhtusöök, materjalid ja filmid on meie koguduse poolt kingituseks.",
-        footer: "© 2026 Kogudus «Maa Sool»"
-    },
-    en: {
-        headerTitle: "Alpha Course", headerSubtitle: "Explore faith, life's meaning, and Christianity", sectionTitle: "About the Course",
-        menuHome: "🏠 Home", menuYouth: "🙌 Youth Ministry", menuAlpha: "📖 Alpha Course", menuConf: "📸 Conferences",
-        status: "Temporarily unavailable",
-        c1Title: "Great Food", c1Desc: "Every session starts with a free meal. This helps everyone relax, connect, and make new friends in a cozy atmosphere.",
-        c2Title: "Engaging Video", c2Desc: "We watch short, captivating films on key topics: the meaning of life, faith, forgiveness, and searching for true values.",
-        c3Title: "Open Conversation", c3Desc: "After the film, we discuss it in small groups. You can ask absolutely any tough question or simply listen to others.",
-        c4Title: "Mutual Respect", c4Desc: "There is no pressure, arguments, or judgment here. Every opinion matters, regardless of your faith or background.",
-        faqTitle: "Frequently Asked Questions", q1T: "Who is this course for?", q1A: "Anyone! For those exploring answers, having doubts, or just looking to connect with friendly people.",
-        q2T: "How much does it cost?", q2A: "The course is completely free. Dinner, materials, and films are provided as a gift from our church.",
-        footer: "© 2026 Church 'Salt of the Earth'"
-    },
-    ukr: {
-        headerTitle: "Альфа-курс", headerSubtitle: "Дізнайся більше про віру, сенс життя та християнство", sectionTitle: "Про курс",
-        menuHome: "🏠 Головна", menuYouth: "🙌 Молодіжка", menuAlpha: "📖 Альфа-курс", menuConf: "📸 Конференції",
-        status: "Тимчасово відсутній",
-        c1Title: "Смачна вечеря", c1Desc: "Кожна зустріч починається з безкоштовної їжі. Це допомагає розслабитися, познайомитися ближче та подружитися в затишній обстановці.",
-        c2Title: "Цікаве відео", c2Desc: "Ми дивимося короткі захоплюючі фільми на важливі теми: про сенс життя, віру, прощення та пошук істинних цінностей.",
-        c3Title: "Відкритий діалог", c3Desc: "Після відео йде обговорення в малих групах. Ви можете задати абсолютно будь-яке складне питання або просто послухати інших.",
-        c4Title: "Повна повага", c4Desc: "Тут немає місця тиску, суперечкам чи осуду. Важлива будь-яка думка, незалежно від вашої віри та поглядів.",
-        faqTitle: "Часті питання", q1T: "Для кого цей курс?", q1A: "Для всіх бажаючих! Для тих, хто шукає відповіді, сумнівається або просто хоче знайти хороших друзів.",
-        q2T: "Скільки це коштує?", q2A: "Курс повністю безкоштовний. Вечеря, матеріали та фільми надаються нашою церквою в подарунок.",
-        footer: "© 2026 Церква «Сіль Землі»"
-    }
+const ids = ['header-title','header-subtitle','section-title','menu-home','menu-youth','menu-alpha','menu-conf','status-text','c1-title','c1-desc','c2-title','c2-desc','c3-title','c3-desc','c4-title','c4-desc','faq-main-title','q1-t','q1-a','q2-t','q2-a','ask-title','b1','b2','b3','b4','ask-answer','footer-text'];
+const texts = {
+ru: ids.map(id => $(id).textContent),
+et: ["Alfa kursus","Uuri lähemalt usust, elumõttest ja kristlusest","Kursusest",
+"🏠 Pealeht","🙌 Noorteõhtu","📖 Alfa kursus","📸 Konverentsid","Ajutiselt puudub",
+"Maitsev õhtusöök","Iga kohtumine algab tasuta toiduga. See aitab lõõgastuda, üksteist paremini tundma õppida ja hubases õhkkonnas sõbruneda.",
+"Huvitav video","Vaatame lühikesi põnevaid filme olulistel teemadel: elumõttest, usust, andestusest ja tõeliste väärtuste otsimisest.",
+"Avatud dialoog","Pärast videot toimub arutelu väikestes rühmades. Võite küsida täiesti mis tahes keerulise küsimuse või lihtsalt teisi kuulata.",
+"Täielik austus","Siin pole kohta survele, vaidlustele ega hukkamõistule. Iga arvamus on oluline, olenemata teie usust ja vaadetest.",
+"Korduma kippuvad küsimused","Kellele see kursus on mõeldud?","Kõigile soovijatele! Neile, kes otsivad vastuseid, kahtlevad või tahavad lihtsalt leida häid sõpru.",
+"Kui palju see maksab?","Kursus on täiesti tasuta. Õhtusöök, materjalid ja filmid on meie koguduse poolt kingituseks.",
+"Kui saaksid esitada Jumalale ühe küsimuse, mis see oleks?","Mis on mu elu mõte?","Miks on kannatused?","Kas Sa kuuled mind?","Kas mulle saab andestada?","Vali küsimus, mis sind kõnetab.",
+"© 2026 Kogudus «Maa Sool»"],
+en: ["Alpha Course","Explore faith, life's meaning, and Christianity","About the Course",
+"🏠 Home","🙌 Youth Ministry","📖 Alpha Course","📸 Conferences","Temporarily unavailable",
+"Great Food","Every session starts with a free meal. This helps everyone relax, connect, and make new friends in a cozy atmosphere.",
+"Engaging Video","We watch short, captivating films on key topics: the meaning of life, faith, forgiveness, and searching for true values.",
+"Open Conversation","After the film, we discuss it in small groups. You can ask absolutely any tough question or simply listen to others.",
+"Mutual Respect","There is no pressure, arguments, or judgment here. Every opinion matters, regardless of your faith or background.",
+"Frequently Asked Questions","Who is this course for?","Anyone! For those exploring answers, having doubts, or just looking to connect with friendly people.",
+"How much does it cost?","The course is completely free. Dinner, materials, and films are provided as a gift from our church.",
+"If you could ask God one question, what would it be?","What is the meaning of my life?","Why is there suffering?","Do You hear me?","Can I be forgiven?","Choose the question closest to you.",
+"© 2026 Church 'Salt of the Earth'"],
+ukr: ["Альфа-курс","Дізнайся більше про віру, сенс життя та християнство","Про курс",
+"🏠 Головна","🙌 Молодіжка","📖 Альфа-курс","📸 Конференції","Тимчасово відсутній",
+"Смачна вечеря","Кожна зустріч починається з безкоштовної їжі. Це допомагає розслабитися, познайомитися ближче та подружитися в затишній обстановці.",
+"Цікаве відео","Ми дивимося короткі захоплюючі фільми на важливі теми: про сенс життя, віру, прощення та пошук істинних цінностей.",
+"Відкритий діалог","Після відео йде обговорення в малих групах. Ви можете задати абсолютно будь-яке складне питання або просто послухати інших.",
+"Повна повага","Тут немає місця тиску, суперечкам чи осуду. Важлива будь-яка думка, незалежно від вашої віри та поглядів.",
+"Часті питання","Для кого цей курс?","Для всіх бажаючих! Для тих, хто шукає відповіді, сумнівається або просто хоче знайти хороших друзів.",
+"Скільки це коштує?","Курс повністю безкоштовний. Вечеря, матеріали та фільми надаються нашою церквою в подарунок.",
+"Якби ви могли поставити Богу одне питання, яким би воно було?","У чому сенс мого життя?","Чому є страждання?","Ти чуєш мене?","Чи можна мене простити?","Оберіть питання, яке вам ближче.",
+"© 2026 Церква «Сіль Землі»"]
+};
+const answers = {
+ru: ["Об этом спрашивают очень многие. На Альфа-курсе можно искать ответ вместе, за ужином и без спешки.",
+"Это один из самых трудных вопросов. Мы не отделываемся готовыми фразами: его можно честно обсудить в группе.",
+"Христиане верят, что Бог слышит. Приходите поговорить о молитве, даже если вы сомневаетесь.",
+"Христиане верят, что прощение открыто каждому. О нём мы много говорим на курсе."],
+et: ["Seda küsivad paljud. Alfa kursusel saab koos vastust otsida, õhtusöögi kõrval ja kiirustamata.",
+"See on üks raskemaid küsimusi. Valmis fraasidega me ei piirdu: seda saab rühmas ausalt arutada.",
+"Kristlased usuvad, et Jumal kuuleb. Tule räägime palvest, isegi kui sa kahtled.",
+"Kristlased usuvad, et andestus on avatud igaühele. Sellest räägime kursusel palju."],
+en: ["Many people ask this. At Alpha we can look for an answer together, over dinner and without rushing.",
+"This is one of the hardest questions. We don't settle for easy phrases: you can discuss it honestly in a group.",
+"Christians believe God does hear. Come and talk about prayer, even if you have doubts.",
+"Christians believe forgiveness is open to everyone. We talk a lot about it on the course."],
+ukr: ["Про це запитують дуже багато людей. На Альфа-курсі можна шукати відповідь разом, за вечерею і без поспіху.",
+"Це одне з найважчих питань. Ми не відбуваємося готовими фразами: його можна чесно обговорити в групі.",
+"Християни вірять, що Бог чує. Приходьте поговорити про молитву, навіть якщо ви сумніваєтеся.",
+"Християни вірять, що прощення відкрите кожному. Про нього ми багато говоримо на курсі."]
 };
 
-function changeLang(lang) {
-    if (window.event && window.event.target && window.event.target.classList.contains('lang-btn')) {
-        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-        window.event.target.classList.add('active');
-    }
-    
-    document.getElementById("header-title").innerHTML = langData[lang].headerTitle;
-    document.getElementById("header-subtitle").innerHTML = langData[lang].headerSubtitle;
-    document.getElementById("section-title").innerHTML = langData[lang].sectionTitle;
-    document.getElementById("menu-home").innerHTML = langData[lang].menuHome;
-    document.getElementById("menu-youth").innerHTML = langData[lang].menuYouth;
-    document.getElementById("menu-alpha").innerHTML = langData[lang].menuAlpha;
-    document.getElementById("menu-conf").innerHTML = langData[lang].menuConf;
-    
-    document.getElementById("status-text").innerHTML = langData[lang].status;
-    
-    document.getElementById("c1-title").innerHTML = langData[lang].c1Title;
-    document.getElementById("c1-desc").innerHTML = langData[lang].c1Desc;
-    document.getElementById("c2-title").innerHTML = langData[lang].c2Title;
-    document.getElementById("c2-desc").innerHTML = langData[lang].c2Desc;
-    document.getElementById("c3-title").innerHTML = langData[lang].c3Title;
-    document.getElementById("c3-desc").innerHTML = langData[lang].c3Desc;
-    document.getElementById("c4-title").innerHTML = langData[lang].c4Title;
-    document.getElementById("c4-desc").innerHTML = langData[lang].c4Desc;
-    
-    document.getElementById("faq-main-title").innerHTML = langData[lang].faqTitle;
-    document.getElementById("q1-t").innerHTML = langData[lang].q1T;
-    document.getElementById("q1-a").innerHTML = langData[lang].q1A;
-    document.getElementById("q2-t").innerHTML = langData[lang].q2T;
-    document.getElementById("q2-a").innerHTML = langData[lang].q2A;
-    
-    document.getElementById("footer-text").innerHTML = langData[lang].footer;
+let currentLang = 'ru', picked = -1;
+const chips = [...document.querySelectorAll('.chip')];
+function showAnswer(){ if (picked >= 0) $('ask-answer').textContent = answers[currentLang][picked]; }
+chips.forEach((c,i) => c.onclick = () => {
+  picked = i;
+  chips.forEach(x => x.classList.toggle('active', x===c));
+  showAnswer();
+});
+function changeLang(lang){
+  currentLang = lang;
+  ids.forEach((id,i) => $(id).textContent = texts[lang][i]);
+  showAnswer();
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang===lang));
+  document.documentElement.lang = lang==='ukr' ? 'uk' : lang;
 }
+document.querySelectorAll('.lang-btn').forEach(b => b.onclick = () => changeLang(b.dataset.lang));
 
-window.onscroll = function() {
-    var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-    var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    var scrolled = (winScroll / height) * 100;
-    document.getElementById("myBar").style.width = scrolled + "%";
-    
-    var topBtn = document.getElementById("scrollTopBtn");
-    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) { topBtn.classList.add("show"); } else { topBtn.classList.remove("show"); }
+window.onscroll = () => {
+  const el = document.documentElement;
+  $("myBar").style.width = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100 + "%";
+  $("scrollTopBtn").classList.toggle("show", el.scrollTop > 300);
 };
 
-function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+$('garland').innerHTML = '<i></i>'.repeat(18);
+for (let i=0;i<30;i++){
+  const f = document.createElement('span');
+  f.className = 'flake';
+  f.textContent = '❄\uFE0E';
+  f.style.cssText = `left:${Math.random()*100}%;font-size:${9+Math.random()*9}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*15}s`;
+  document.querySelector('header').appendChild(f);
+}
 </script>
 </body>
 </html>
