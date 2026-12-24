@@ -66,6 +66,7 @@ summary{padding:16px 14px;font-size:1em}
 .back-to-top.show{right:16px}
 .back-to-top{bottom:calc(20px + env(safe-area-inset-bottom))}
 }
+.give{display:inline-block;position:relative;margin-top:20px;padding:10px 22px;border-radius:50px;background:#f6c65b;color:#0a1954;font-weight:700;text-decoration:none;line-height:1.4;z-index:5}
 </style>
 </head>
 <body>
@@ -82,12 +83,14 @@ summary{padding:16px 14px;font-size:1em}
   <a href="youth.html" id="menu-youth">🙌 Молодёжка</a>
   <a href="alpha.html" id="menu-alpha">📖 Альфа-курс</a>
   <a href="conference.html" id="menu-conf">📸 Конференции</a>
+  <a href="donate.html" id="menu-donate">🤍 Пожертвования</a>
 </div>
 <header>
   <div class="garland" id="garland"></div>
   <button class="menu-btn" onclick="openNav()">☰</button>
   <h1 id="header-title">Соль Земли</h1>
   <p id="header-subtitle">Добро пожаловать в нашу семью</p>
+  <a class="give" id="give" href="donate.html">🤍 Пожертвование для церкви «Соль Земли»</a>
 </header>
 <div class="container">
   <div class="welcome-box" id="welcomeMessage">Добро пожаловать!</div>
@@ -166,6 +169,8 @@ ukr: {
 };
 
 function changeLang(lang){
+  $('give').textContent = '🤍 ' + {ru:'Пожертвование для церкви «Соль Земли»',et:'Annetus kogudusele «Maa Sool»',en:'Donation to Salt of the Earth Church',ukr:'Пожертва для церкви «Сіль Землі»'}[lang];
+  $('menu-donate').textContent = {ru:'🤍 Пожертвования',et:'🤍 Annetused',en:'🤍 Donate',ukr:'🤍 Пожертви'}[lang];
   const d = langData[lang];
   for (const id in d) if (id !== 'greet') $(id).textContent = d[id];
   const h = new Date().getHours();
