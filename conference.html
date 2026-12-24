@@ -70,6 +70,10 @@ h2{font-size:1.5em}
 #zoom{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:4000}
 #zoom img{max-width:94%;max-height:90%;border-radius:12px}
 .give{display:inline-block;position:relative;margin-top:20px;padding:10px 22px;border-radius:50px;background:#f6c65b;color:#0a1954;font-weight:700;text-decoration:none;line-height:1.4;z-index:5}
+.verse{font-style:italic;font-weight:600;color:#4a69bd;background:#edf2f9;border-left:5px solid #b83b3f;border-radius:18px;padding:20px;margin-bottom:30px}
+.memo{margin-top:10px;padding:22px;border-radius:18px;background:#f8fafc;border-top:4px solid #4a69bd}
+.memo h3{color:#1e3799;margin-bottom:8px}
+.photos img{width:100%;height:auto;max-height:420px}
 </style>
 </head>
 <body>
@@ -96,9 +100,11 @@ h2{font-size:1.5em}
   <a class="give" id="give" href="donate.html">🤍 Пожертвование для церкви «Соль Земли»</a>
 </header>
 <div class="container">
+  <p class="verse" id="verse"></p>
   <h2 id="section-title">Как это было</h2>
   <div class="years" id="years"></div>
   <div class="timeline" id="timeline"></div>
+  <div class="memo"><h3 id="memo-title"></h3><p id="memo-text"></p></div>
 </div>
 <div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
 <button class="back-to-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
@@ -109,6 +115,7 @@ h2{font-size:1.5em}
    Пример:
    { date: '2026-12-01', title: ['..','..','..','..'], text: ['..','..','..','..'], photos: ['foto1.jpg'] },  */
 const events = [
+{"date": "2025", "photos": ["konf.JPEG"], "title": ["Ежегодная отчётная конференция 2025", "Iga-aastane aruandekonverents 2025", "Annual Report Conference 2025", "Щорічна звітна конференція 2025"], "text": ["Прошедшая отчётная конференция стала особенным и вдохновляющим событием для всей церкви «Соль Земли». На этой важной встрече мы вместе вспомнили яркие моменты года и искренне поблагодарили Бога за пройденный путь. Лидеры поделились плодами молодёжного служения, а также рассказали о развитии других ключевых направлений общины. Сегодня мы с уверенностью смотрим в завтрашний день и планируем новые шаги поддержки для людей, нуждающихся в духовном мире и духовном росте.", "Möödunud aruandekonverents oli kogu «Maa Sool» koguduse jaoks eriline ja innustav sündmus. Sellel tähtsal kohtumisel meenutasime koos aasta eredaid hetki ja tänasime siiralt Jumalat käidud tee eest. Juhid jagasid noorteteenistuse vilju ja rääkisid ka koguduse teiste oluliste suundade arengust. Täna vaatame kindlalt homsesse ja kavandame uusi samme, et toetada inimesi, kes vajavad vaimset rahu ja vaimset kasvu.", "Our recent report conference was a special and inspiring event for the whole Salt of the Earth church. At this important gathering we remembered the highlights of the year together and sincerely thanked God for the journey so far. Leaders shared the fruit of the youth ministry and spoke about the growth of other key areas of the church. Today we look to tomorrow with confidence and plan new steps to support people who need spiritual peace and spiritual growth.", "Минула звітна конференція стала особливою та надихаючою подією для всієї церкви «Сіль Землі». На цій важливій зустрічі ми разом згадали яскраві моменти року та щиро подякували Богові за пройдений шлях. Лідери поділилися плодами молодіжного служіння, а також розповіли про розвиток інших ключових напрямків громади. Сьогодні ми з упевненістю дивимося в завтрашній день і плануємо нові кроки підтримки для людей, які потребують духовного миру та духовного зростання."]},
 ];
 
 const $ = id => document.getElementById(id);
@@ -131,15 +138,17 @@ const empty = {ru:'Скоро здесь появятся наши встреч�
 const locale = {ru:'ru',et:'et',en:'en',ukr:'uk'};
 let currentLang = 'ru', year = '';
 
+const memo = {"ru": ["«Как хорошо и как приятно жить братьям вместе!» — Псалом 132:1", "Тёплые воспоминания", "Каждая встреча — это люди, общая вера и моменты, которые остаются с нами надолго. Спасибо всем, кто был частью этого события!"], "et": ["«Vaata, kui hea ja armas on see, kui vennad üheskoos elavad!» — Laul 133:1", "Soojad mälestused", "Iga kohtumine tähendab inimesi, ühist usku ja hetki, mis jäävad meiega kauaks. Aitäh kõigile, kes olid selle sündmuse osa!"], "en": ["“How good and how pleasant it is for brothers to live together in unity!” — Psalm 133:1", "Warm memories", "Every gathering is about people, a shared faith and moments that stay with us for a long time. Thank you to everyone who was part of this event!"], "ukr": ["«Оце яке добре та гарне яке, щоб жити братам однокупно!» — Псалом 133:1", "Теплі спогади", "Кожна зустріч — це люди, спільна віра та моменти, які надовго залишаються з нами. Дякуємо всім, хто був частиною цієї події!"]};
 function render(){
+  ['verse','memo-title','memo-text'].forEach((id,i) => $(id).textContent = memo[currentLang][i]);
   const n = L.indexOf(currentLang);
   const years = [...new Set(events.map(e => e.date.slice(0,4)))].sort().reverse();
   $('years').innerHTML = years.length ? ['',...years].map(v => `<button class="year${v===year?' active':''}" data-y="${v}">${v || all[currentLang]}</button>`).join('') : '';
   const list = events.filter(e => !year || e.date.startsWith(year)).sort((a,b) => b.date.localeCompare(a.date));
   $('timeline').innerHTML = list.length ? list.map(e => `<div class="event">
-    <small>${new Date(e.date).toLocaleDateString(locale[currentLang],{day:'numeric',month:'long',year:'numeric'})}</small>
+    <small>${e.date.length === 4 ? e.date : new Date(e.date).toLocaleDateString(locale[currentLang],{day:'numeric',month:'long',year:'numeric'})}</small>
     <h3>${e.title[n]}</h3><p>${e.text[n]}</p>
-    <div class="photos">${(e.photos||[]).map(p => `<img src="${p}" alt="" loading="lazy">`).join('')}</div></div>`).join('')
+    <div class="photos">${(e.photos||[]).map(p => `<img src="${p}" alt="${e.title[n]}" loading="lazy">`).join('')}</div></div>`).join('')
     : `<div class="event">${empty[currentLang]}</div>`;
 }
 $('years').onclick = e => { if (e.target.dataset.y !== undefined) { year = e.target.dataset.y; render(); } };
