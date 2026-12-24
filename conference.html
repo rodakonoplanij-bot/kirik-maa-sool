@@ -24,14 +24,14 @@ header p{font-size:1.25em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
 .side-menu .closebtn{position:absolute;top:20px;right:25px;font-size:36px;cursor:pointer;color:#fff}
 .container{max-width:800px;margin:-40px auto 40px;padding:45px 35px;background:rgba(255,255,255,.98);border-radius:28px;position:relative;z-index:10;box-shadow:0 20px 50px rgba(0,0,0,.1);border-top:3px solid #c9a04e}
 h2{color:#1e3799;font-size:2em;margin-bottom:25px;font-weight:800;text-align:center}
-.quote-box{background:linear-gradient(135deg,#f8fafd,#edf2f9);border-radius:18px;padding:20px 25px;margin-bottom:35px;border-left:5px solid #b83b3f;text-align:center;font-style:italic;color:#4a69bd;font-size:1.1em;font-weight:600}
-.card{background:#fff;border:1px solid #edf2f7;border-top:5px solid #4a69bd;padding:25px;border-radius:20px;box-shadow:0 5px 15px rgba(0,0,0,.02);transition:.35s;margin-bottom:20px}
+.quote-box{background:linear-gradient(135deg,#f8fafd,#edf2f9);border-radius:18px;padding:20px 25px;margin-bottom:35px;border-left:5px solid #b83b3f;text-align:center}
+.quote-text{font-style:italic;color:#4a69bd;font-size:1.1em;font-weight:600;transition:opacity .3s}
+.quote-btn{background:none;border:none;color:#7f8c9d;cursor:pointer;font-size:.85em;margin-top:10px;text-decoration:underline;padding:6px}
+.grid-container{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border:1px solid #edf2f7;border-top:5px solid #4a69bd;padding:25px;border-radius:20px;box-shadow:0 5px 15px rgba(0,0,0,.02);transition:.35s}
 .card:hover{transform:translateY(-6px);border-top-color:#00cec9;box-shadow:0 15px 30px rgba(30,55,153,.12)}
 .card h3{color:#1e3799;font-size:1.25em;font-weight:800;margin-bottom:12px}
 .card p{color:#57606f}
-.card img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:18px}
-.closing{margin-top:30px;padding:25px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(160deg,#0a1954,#1e3799)}
-.closing h3{color:#f6c65b;margin-bottom:8px}
 .back-to-top{position:fixed;bottom:30px;right:-60px;width:50px;height:50px;background:#1e3799;color:#fff;border:none;border-radius:50%;font-size:20px;cursor:pointer;z-index:2000;transition:.4s}
 .back-to-top.show{right:30px}
 footer{text-align:center;padding:50px 20px;color:#a4b0be;font-size:.9em}
@@ -42,7 +42,7 @@ footer{text-align:center;padding:50px 20px;color:#a4b0be;font-size:.9em}
 @keyframes tw{50%{opacity:.4}}
 .flake{position:absolute;top:-20px;color:#fff;opacity:.75;line-height:1;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translate(30px,520px)}}
-@media(max-width:650px){.container{margin:-35px 10px 30px;padding:24px 14px}}
+@media(max-width:650px){.grid-container{grid-template-columns:1fr}.container{margin:-35px 10px 30px;padding:24px 14px}}
 @media(max-width:560px){
 header{padding:calc(150px + env(safe-area-inset-top)) 16px 80px}
 header h1{font-size:2.2em}
@@ -54,6 +54,22 @@ h2{font-size:1.5em}
 .back-to-top.show{right:16px}
 }
 @media(prefers-reduced-motion:reduce){.flake{display:none}.garland i{animation:none}}
+.card:last-child{grid-column:1/-1}
+.countdown{margin-top:30px;padding:25px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(160deg,#0a1954,#1e3799)}
+#cd-time{font-size:1.7em;font-weight:800;color:#f6c65b;font-variant-numeric:tabular-nums}
+.years{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:30px}
+.year{font:inherit;font-weight:700;padding:8px 18px;border-radius:50px;border:2px solid #1e3799;background:#fff;color:#1e3799;cursor:pointer}
+.year.active{background:#1e3799;color:#fff}
+.timeline{border-left:3px solid #c9a04e;margin-left:10px;padding-left:25px}
+.event{position:relative;background:#f8fafc;border:1px solid #edf2f7;border-radius:18px;padding:20px;margin-bottom:22px}
+.event::before{content:"★";position:absolute;left:-38px;top:16px;color:#c9a04e;font-size:24px;line-height:1;background:#fff}
+.event small{color:#b83b3f;font-weight:700}
+.event h3{color:#1e3799;margin:4px 0 8px}
+.photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.photos img{width:110px;height:80px;object-fit:cover;border-radius:10px;cursor:pointer}
+#zoom{position:fixed;inset:0;background:rgba(5,10,30,.92);display:none;align-items:center;justify-content:center;z-index:4000}
+#zoom img{max-width:94%;max-height:90%;border-radius:12px}
+.give{display:inline-block;position:relative;margin-top:20px;padding:10px 22px;border-radius:50px;background:#f6c65b;color:#0a1954;font-weight:700;text-decoration:none;line-height:1.4;z-index:5}
 </style>
 </head>
 <body>
@@ -70,67 +86,83 @@ h2{font-size:1.5em}
   <a href="youth.html" id="menu-youth">🙌 Молодёжка</a>
   <a href="alpha.html" id="menu-alpha">📖 Альфа-курс</a>
   <a href="conference.html" id="menu-conf">📸 Конференции</a>
+  <a href="donate.html" id="menu-donate">🤍 Пожертвования</a>
 </div>
 <header>
   <div class="garland" id="garland"></div>
   <button class="menu-btn" onclick="openNav()">☰</button>
   <h1 id="header-title">Конференции</h1>
-  <p id="header-subtitle">Важные встречи, общие воспоминания и моменты из жизни церкви</p>
+  <p id="header-subtitle">Вспоминаем то, что Бог делал среди нас</p>
+  <a class="give" id="give" href="donate.html">🤍 Пожертвование для церкви «Соль Земли»</a>
 </header>
 <div class="container">
-  <div class="quote-box" id="quote">«Как хорошо и как приятно жить братьям вместе!» — Псалом 132:1</div>
-  <h2 id="section-title">Наши конференции</h2>
-  <div class="card">
-    <img src="https://maasool.ee/KONF.JPG" alt="Ежегодная отчётная конференция" onerror="this.onerror=null;this.src='konf.JPEG'">
-    <h3 id="conf-title">Ежегодная отчётная конференция 2025</h3>
-    <p id="conf-text">Прошедшая отчётная конференция стала особенным и вдохновляющим событием для всей церкви «Соль Земли». На этой важной встрече мы вместе вспомнили яркие моменты года и искренне поблагодарили Бога за пройденный путь. Лидеры поделились плодами молодёжного служения, а также рассказали о развитии других ключевых направлений общины. Сегодня мы с уверенностью смотрим в завтрашний день и планируем новые шаги поддержки для людей, нуждающихся в духовном мире и духовном росте.</p>
-  </div>
-  <div class="card">
-    <h3 id="mem-title">Тёплые воспоминания</h3>
-    <p id="mem-text">Каждая встреча — это люди, общая вера и моменты, которые остаются с нами надолго. Спасибо всем, кто был частью этого события!</p>
-  </div>
-  <div class="closing">
-    <h3 id="end-title">Вместе — в каждом сезоне</h3>
-    <p id="end-text">Пусть эти фотографии напоминают о людях, встречах и добрых моментах, которыми мы делились.</p>
-  </div>
+  <h2 id="section-title">Как это было</h2>
+  <div class="years" id="years"></div>
+  <div class="timeline" id="timeline"></div>
 </div>
-<button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" id="scrollTopBtn">▲</button>
+<div id="zoom" onclick="this.style.display='none'"><img alt=""></div>
+<button class="back-to-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
 <footer id="footer-text">© 2026 Церковь «Соль Земли»</footer>
 
 <script>
+/* ===== КОНФЕРЕНЦИИ: новую запись добавляйте сюда. Порядок языков: RU, ET, EN, UKR =====
+   Пример:
+   { date: '2026-12-01', title: ['..','..','..','..'], text: ['..','..','..','..'], photos: ['foto1.jpg'] },  */
+const events = [
+];
+
 const $ = id => document.getElementById(id);
 function openNav(){ $("mySidenav").style.width="290px"; }
 function closeNav(){ $("mySidenav").style.width="0"; }
 document.addEventListener('pointerdown', e => {
   if (!$("mySidenav").contains(e.target) && !e.target.closest('.menu-btn')) closeNav();
 });
-const ids = ['header-title','header-subtitle','quote','section-title','conf-title','conf-text','mem-title','mem-text','end-title','end-text','menu-home','menu-youth','menu-alpha','menu-conf','footer-text'];
+
+const L = ['ru','et','en','ukr'];
+const ids = ['header-title','header-subtitle','section-title','menu-home','menu-youth','menu-alpha','menu-conf','footer-text'];
 const texts = {
 ru: ids.map(id => $(id).textContent),
-et: ["Konverentsid","Olulised kohtumised, ühised mälestused ja hetked koguduse elust","«Vaata, kui hea ja armas on, kui vennad üheskoos elavad!» — Psalm 133:1","Meie konverentsid","Iga-aastane aruandekonverents 2025",
-"Möödunud aruandekonverents oli eriline ja innustav sündmus kogu kogudusele «Maa Sool». Sellel tähtsal kohtumisel meenutasime koos aasta eredaid hetki ja tänasime siiralt Jumalat käidud tee eest. Juhid jagasid noortetöö vilju ja rääkisid ka koguduse teiste oluliste valdkondade arengust. Täna vaatame kindlalt homsesse ja kavandame uusi samme, et toetada inimesi, kes vajavad hingerahu ja vaimset kasvu.",
-"Soojad mälestused","Iga kohtumine tähendab inimesi, ühist usku ja hetki, mis jäävad meiega kauaks. Aitäh kõigile, kes olid selle sündmuse osa!","Koos igal aastaajal","Meenutagu need fotod inimesi, kohtumisi ja häid hetki, mida oleme jaganud.",
-"🏠 Pealeht","🙌 Noorteõhtu","📖 Alfa kursus","📸 Konverentsid","© 2026 Kogudus «Maa Sool»"],
-en: ["Conferences","Important gatherings, shared memories and moments from church life","“Behold, how good and how pleasant it is for brethren to dwell together in unity!” — Psalm 133:1","Our Conferences","Annual Report Conference 2025",
-"Our last report conference was a special and inspiring event for the whole Salt of the Earth church. At this important gathering we remembered the highlights of the year together and sincerely thanked God for the journey so far. Leaders shared the fruit of the youth ministry and told us how other key areas of our community are growing. Today we look to tomorrow with confidence and plan new ways to support people who need spiritual peace and growth.",
-"Warm Memories","Every gathering means people, shared faith and moments that stay with us for a long time. Thank you to everyone who was part of this event!","Together in every season","May these photos remind us of the people, meetings and good moments we shared.",
-"🏠 Home","🙌 Youth Ministry","📖 Alpha Course","📸 Conferences","© 2026 Church 'Salt of the Earth'"],
-ukr: ["Конференції","Важливі зустрічі, спільні спогади та моменти з життя церкви","«Оце яке добре та гарне яке, щоб жити братам однокупно!» — Псалом 133:1","Наші конференції","Щорічна звітна конференція 2025",
-"Минула звітна конференція стала особливою та надихаючою подією для всієї церкви «Сіль Землі». На цій важливій зустрічі ми разом згадали яскраві моменти року та щиро подякували Богові за пройдений шлях. Лідери поділилися плодами молодіжного служіння, а також розповіли про розвиток інших ключових напрямків громади. Сьогодні ми впевнено дивимося в завтрашній день і плануємо нові кроки підтримки для людей, які потребують духовного миру та зростання.",
-"Теплі спогади","Кожна зустріч — це люди, спільна віра та моменти, які надовго залишаються з нами. Дякуємо всім, хто був частиною цієї події!","Разом у кожну пору року","Нехай ці фотографії нагадують про людей, зустрічі та добрі моменти, якими ми ділилися.",
-"🏠 Головна","🙌 Молодіжка","📖 Альфа-курс","📸 Конференції","© 2026 Церква «Сіль Землі»"]
+et: ["Konverentsid","Meenutame, mida Jumal on meie keskel teinud","Kuidas see oli","🏠 Pealeht","🙌 Noorteõhtu","📖 Alfa kursus","📸 Konverentsid","© 2026 Kogudus «Maa Sool»"],
+en: ["Conferences","Remembering what God has done among us","How it was","🏠 Home","🙌 Youth Ministry","📖 Alpha Course","📸 Conferences","© 2026 Church 'Salt of the Earth'"],
+ukr: ["Конференції","Згадуємо те, що Бог робив серед нас","Як це було","🏠 Головна","🙌 Молодіжка","📖 Альфа-курс","📸 Конференції","© 2026 Церква «Сіль Землі»"]
 };
-document.querySelectorAll('.lang-btn').forEach(b => b.onclick = () => {
-  const lang = b.dataset.lang;
+const all = {ru:'Все годы',et:'Kõik aastad',en:'All years',ukr:'Усі роки'};
+const empty = {ru:'Скоро здесь появятся наши встречи.',et:'Peagi ilmuvad siia meie kohtumised.',en:'Our gatherings will appear here soon.',ukr:'Скоро тут з’являться наші зустрічі.'};
+const locale = {ru:'ru',et:'et',en:'en',ukr:'uk'};
+let currentLang = 'ru', year = '';
+
+function render(){
+  const n = L.indexOf(currentLang);
+  const years = [...new Set(events.map(e => e.date.slice(0,4)))].sort().reverse();
+  $('years').innerHTML = years.length ? ['',...years].map(v => `<button class="year${v===year?' active':''}" data-y="${v}">${v || all[currentLang]}</button>`).join('') : '';
+  const list = events.filter(e => !year || e.date.startsWith(year)).sort((a,b) => b.date.localeCompare(a.date));
+  $('timeline').innerHTML = list.length ? list.map(e => `<div class="event">
+    <small>${new Date(e.date).toLocaleDateString(locale[currentLang],{day:'numeric',month:'long',year:'numeric'})}</small>
+    <h3>${e.title[n]}</h3><p>${e.text[n]}</p>
+    <div class="photos">${(e.photos||[]).map(p => `<img src="${p}" alt="" loading="lazy">`).join('')}</div></div>`).join('')
+    : `<div class="event">${empty[currentLang]}</div>`;
+}
+$('years').onclick = e => { if (e.target.dataset.y !== undefined) { year = e.target.dataset.y; render(); } };
+$('timeline').onclick = e => { if (e.target.tagName === 'IMG') { $('zoom').firstElementChild.src = e.target.src; $('zoom').style.display = 'flex'; } };
+function changeLang(lang){
+  $('give').textContent = '🤍 ' + {ru:'Пожертвование для церкви «Соль Земли»',et:'Annetus kogudusele «Maa Sool»',en:'Donation to Salt of the Earth Church',ukr:'Пожертва для церкви «Сіль Землі»'}[lang];
+  $('menu-donate').textContent = {ru:'🤍 Пожертвования',et:'🤍 Annetused',en:'🤍 Donate',ukr:'🤍 Пожертви'}[lang];
+  currentLang = lang;
   ids.forEach((id,i) => $(id).textContent = texts[lang][i]);
-  document.querySelectorAll('.lang-btn').forEach(x => x.classList.toggle('active', x === b));
-  document.documentElement.lang = lang === 'ukr' ? 'uk' : lang;
-});
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang===lang));
+  document.documentElement.lang = lang==='ukr' ? 'uk' : lang;
+  render();
+}
+document.querySelectorAll('.lang-btn').forEach(b => b.onclick = () => changeLang(b.dataset.lang));
+
 window.onscroll = () => {
   const el = document.documentElement;
   $("myBar").style.width = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100 + "%";
   $("scrollTopBtn").classList.toggle("show", el.scrollTop > 300);
 };
+
+render();
+
 $('garland').innerHTML = '<i></i>'.repeat(18);
 for (let i=0;i<30;i++){
   const f = document.createElement('span');
