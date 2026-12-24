@@ -185,14 +185,60 @@ window.onscroll = () => {
 tick(); setInterval(tick, 1000);
 
 $('garland').innerHTML = '<i></i>'.repeat(18);
-for (let i=0;i<30;i++){
-  const f = document.createElement('span');
-  f.className = 'flake';
-  f.textContent = '❄\uFE0E';
-  f.style.cssText = `left:${Math.random()*100}%;font-size:${9+Math.random()*9}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*15}s`;
-  document.querySelector('header').appendChild(f);
+</script>
+<!-- ОБЩЕЕ: снег, молитва, кнопка пожертвования -->
+<style>
+.flake{position:fixed!important;top:-30px;color:#e8f2ff;text-shadow:0 0 4px #4a7fd6;opacity:.85;line-height:1;pointer-events:none;z-index:2200;animation:snow linear infinite}
+@keyframes snow{to{transform:translate(40px,calc(100vh + 60px))}}
+footer{padding-bottom:150px!important}
+.give{position:fixed!important;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));margin:0!important;white-space:nowrap;font-size:14px!important;padding:10px 18px!important;z-index:1900!important;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.back-to-top{bottom:calc(70px + env(safe-area-inset-bottom))!important}
+.pray{position:fixed;left:12px;bottom:calc(70px + env(safe-area-inset-bottom));width:min(300px,calc(100vw - 90px));background:#fff;color:#1e3799;border-left:5px solid #c9a04e;border-radius:16px;padding:14px 36px 14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:1950;line-height:1.4;font-size:15px;transform:translateX(-130%);visibility:hidden;transition:.5s}
+.pray.show{transform:none;visibility:visible}
+.pray a{display:block;margin-top:8px;font-weight:800;font-size:18px;color:#1e3799;text-decoration:none}
+.pray button{position:absolute;top:4px;right:6px;border:0;background:none;font-size:24px;color:#7f8c9d;cursor:pointer}
+.pray-mini{position:fixed;left:12px;bottom:calc(70px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:2px solid #c9a04e;background:#fff;font-size:24px;z-index:1950;cursor:pointer;display:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media(max-width:560px){
+header{padding-top:calc(90px + env(safe-area-inset-top))!important}
+.menu-btn{top:calc(20px + env(safe-area-inset-top))!important;left:12px!important;width:44px!important;height:44px!important;border-radius:13px!important}
+.lang-switcher{top:calc(25px + env(safe-area-inset-top))!important;left:auto!important;right:10px!important;gap:5px!important}
+.lang-btn{min-width:42px!important;min-height:34px!important;padding:4px 7px!important;font-size:12px!important}
 }
+@media(prefers-reduced-motion:reduce){.flake{display:none}}
+</style>
+<script>
+(() => {
+  const P = {
+    ru:['Нуждаетесь в молитве? Позвоните пастору Павлу','🤍 Поддержать церковь, по желанию'],
+    et:['Vajate palvet? Helistage pastor Pavelile','🤍 Toeta kogudust, kui soovid'],
+    en:['Need prayer? Call Pastor Pavel','🤍 Support the church, if you wish'],
+    ukr:['Потребуєте молитви? Зателефонуйте пастору Павлу','🤍 Підтримати церкву, за бажанням']
+  };
+  document.body.insertAdjacentHTML('beforeend', `<div class="pray"><button aria-label="×">×</button><span></span><a href="tel:+37258581792">📞 +372 5858 1792</a></div><button class="pray-mini" aria-label="🙏">🙏</button>`);
+  const box = document.querySelector('.pray'), mini = document.querySelector('.pray-mini'), give = document.getElementById('give');
+  if (give) document.body.appendChild(give);
+  const set = lang => {
+    box.querySelector('span').textContent = P[lang][0];
+    if (give) give.textContent = P[lang][1];
+  };
+  set('ru');
+  document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => set(b.textContent.trim().toLowerCase())));
+  const open = v => { box.classList.toggle('show', v); mini.style.display = v ? 'none' : 'block'; };
+  setTimeout(() => open(true), 6000);
+  box.querySelector('button').onclick = () => open(false);
+  mini.onclick = () => open(true);
+
+  const g = document.querySelector('.garland');
+  if (g) g.innerHTML = '<i></i>'.repeat(Math.max(14, Math.round(innerWidth / 50)));
+  const count = Math.min(70, Math.max(25, Math.round(innerWidth / 25)));
+  for (let i = 0; i < count; i++) {
+    const f = document.createElement('span');
+    f.className = 'flake';
+    f.textContent = '❄\uFE0E';
+    f.style.cssText = `left:${Math.random()*100}%;font-size:${9+Math.random()*11}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;
+    document.body.appendChild(f);
+  }
+})();
 </script>
 </body>
 </html>
-
